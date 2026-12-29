@@ -1,0 +1,24 @@
+{
+  "songs": [
+    {
+      "id": "santa-tell-me",
+      "title": "Santa Tell Me",
+      "artist": "Ariana Grande",
+      "youtubeId": "nlR0MkrRklg",
+      "category": "exam",
+      "categoryLabel": "期末英聽必考",
+      "vocabCount": 12,
+      "lineCount": 40
+    },
+    {
+      "id": "memories",
+      "title": "Memories",
+      "artist": "Maroon 5",
+      "youtubeId": "SlPhMPnQ58k",
+      "category": "exam",
+      "categoryLabel": "期末英聽必考",
+      "vocabCount": 12,
+      "lineCount": 51
+    }
+  ]
+}
