@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>歌曲練習 | Barry's LyricTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/player.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+      <a href="./index.html" class="brand-link">
+        <span class="brand-icon">🎵</span>
+        <span class="brand-text-sub">Barry's LyricTube</span>
+      </a>
+      <span id="nav-song-title" style="font-size:0.9rem;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+    </div>
+    <nav class="nav-links">
+      <button id="song-qr-btn" class="btn btn-sm" title="顯示本首歌 QR Code">📱 QR Code</button>
+      <a href="./index.html" class="btn btn-sm btn-ghost">← 歌曲目錄</a>
+    </nav>
+  </header>
+
+  <main class="player-layout">
+    <!-- 左側：YouTube 影片區與聽力練習控制列 -->
+    <section class="video-column">
+      <div class="song-header-bar">
+        <div class="song-title-group">
+          <h1 id="song-title">載入歌曲中...</h1>
+          <p id="song-artist"></p>
+        </div>
+        <button id="cloze-toggle-btn" class="btn btn-sm">✍️ 克漏字測驗</button>
+      </div>
+
+      <div class="video-wrapper">
+        <div id="yt-player"></div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="control-group">
+          <span class="control-label">語速</span>
+          <div class="seg-group">
+            <button class="seg-btn" data-rate="0.75">0.75x</button>
+            <button class="seg-btn" data-rate="0.85">0.85x</button>
+            <button class="seg-btn active" data-rate="1">1.0x</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">字幕</span>
+          <div class="seg-group">
+            <button class="seg-btn active" data-display="bilingual">中英雙語</button>
+            <button class="seg-btn" data-display="en-only">純英文</button>
+            <button class="seg-btn" data-display="blind">盲聽隱藏</button>
+          </div>
+        </div>
+
+        <div class="control-group" style="font-size:0.78rem;color:var(--text-muted);">
+          💡 點歌詞跳時間・點底線單字查字典
+        </div>
+      </div>
+
+      <!-- 克漏字測驗操作列（開啟克漏字模式時顯示） -->
+      <div class="cloze-bar" id="cloze-bar">
+        <span class="cloze-score-text" id="cloze-score-text">克漏字聽力模式：邊聽歌邊填入空格，完成後點「批改對答案」</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label style="font-size:0.8rem;color:var(--text-secondary);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="cloze-hint-toggle" checked />
+            首字母提示
+          </label>
+          <button class="btn btn-sm btn-success" id="cloze-grade-btn">✅ 批改對答案</button>
+          <button class="btn btn-sm" id="cloze-reset-btn">🔄 重測</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側：字幕同步播放器 -->
+    <section class="lyrics-column">
+      <div class="lyrics-header">
+        <div class="lyrics-header-title">
+          <span>字幕同步播放器</span>
+        </div>
+        <label class="toggle-wrap" title="開啟時連續播放並自動捲動；關閉時播完單句自動暫停">
+          <span>自動播放模式</span>
+          <input type="checkbox" id="auto-play-toggle" class="toggle-input" checked />
+          <span class="toggle-switch"></span>
+        </label>
+      </div>
+
+      <div class="lyrics-list" id="lyrics-list">
+        <div style="padding:32px;text-align:center;color:var(--text-secondary);">載入雙語歌詞中...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script type="module" src="./js/player.js"></script>
+</body>
+</html>
