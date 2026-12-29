@@ -8,7 +8,13 @@
       "category": "exam",
       "categoryLabel": "期末英聽必考",
       "vocabCount": 12,
-      "lineCount": 40
+      "lineCount": 40,
+      "categories": [
+        "exam"
+      ],
+      "categoryLabels": [
+        "期末英聽必考"
+      ]
     },
     {
       "id": "memories",
@@ -18,17 +24,49 @@
       "category": "exam",
       "categoryLabel": "期末英聽必考",
       "vocabCount": 12,
-      "lineCount": 51
+      "lineCount": 51,
+      "categories": [
+        "exam"
+      ],
+      "categoryLabels": [
+        "期末英聽必考"
+      ]
     },
     {
       "id": "last-christmas",
       "title": "Last Christmas",
       "artist": "Wham!",
       "youtubeId": "E8gmARGvPlI",
-      "category": "holiday",
-      "categoryLabel": "節慶歌曲",
+      "category": "exam",
+      "categories": [
+        "exam",
+        "holiday"
+      ],
+      "categoryLabel": "期末英聽必考",
+      "categoryLabels": [
+        "期末英聽必考",
+        "節慶歌曲"
+      ],
       "vocabCount": 29,
       "lineCount": 49
+    }
+  ],
+  "categories": [
+    {
+      "id": "exam",
+      "label": "期末英聽必考"
+    },
+    {
+      "id": "holiday",
+      "label": "節慶歌曲"
+    },
+    {
+      "id": "pop",
+      "label": "流行抒情"
+    },
+    {
+      "id": "other",
+      "label": "其他曲目"
     }
   ]
 }

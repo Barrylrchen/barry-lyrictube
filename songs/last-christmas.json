@@ -3,7 +3,7 @@
   "title": "Last Christmas",
   "artist": "Wham!",
   "youtubeId": "E8gmARGvPlI",
-  "category": "holiday",
+  "category": "exam",
   "offset": 0,
   "vocab": {
     "gave": {
@@ -447,5 +447,9 @@
       "zh": "再見",
       "section": ""
     }
+  ],
+  "categories": [
+    "exam",
+    "holiday"
   ]
 }
