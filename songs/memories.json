@@ -1,0 +1,83 @@
+{
+  "id": "memories",
+  "title": "Memories",
+  "artist": "Maroon 5",
+  "youtubeId": "SlPhMPnQ58k",
+  "category": "exam",
+  "offset": 0,
+  "vocab": {
+    "cheers": { "pos": "n./interj.", "phonetic": "/tʃɪrz/", "zh": "乾杯、敬酒" },
+    "memories": { "pos": "n.", "phonetic": "/ˈmɛməriz/", "zh": "回憶、記憶（memory 的複數）" },
+    "toast": { "pos": "n./v.", "phonetic": "/toʊst/", "zh": "舉杯祝酒、敬酒" },
+    "remember": { "pos": "v.", "phonetic": "/rɪˈmɛmbər/", "zh": "記得、回想起" },
+    "forever": { "pos": "adv.", "phonetic": "/fərˈɛvər/", "zh": "永遠、永久" },
+    "reach": { "pos": "v.", "phonetic": "/riːtʃ/", "zh": "伸手觸及；聯絡（reach out）" },
+    "sometimes": { "pos": "adv.", "phonetic": "/ˈsʌmtaɪmz/", "zh": "有時、偶爾" },
+    "alright": { "pos": "adj.", "phonetic": "/ɔːlˈraɪt/", "zh": "沒事的、好轉的" },
+    "hatred": { "pos": "n.", "phonetic": "/ˈheɪtrɪd/", "zh": "憎恨、怨恨" },
+    "powerful": { "pos": "adj.", "phonetic": "/ˈpaʊərfəl/", "zh": "強大的、有力的" },
+    "ember": { "pos": "n.", "phonetic": "/ˈɛmbər/", "zh": "餘燼、未熄的炭火" },
+    "torches": { "pos": "n.", "phonetic": "/ˈtɔːrtʃɪz/", "zh": "火把、火炬（torch 的複數）" }
+  },
+  "lyrics": [
+    { "start": 11.12, "end": 13.5, "section": "Chorus", "en": "Here's to the ones that we got", "zh": "舉杯同慶 所有的往事" },
+    { "start": 13.55, "end": 16.05, "section": "", "en": "Cheers to the wish you were here, but you're not", "zh": "眾人的乾杯聲 敲響了對你無盡的思念" },
+    { "start": 16.08, "end": 18.7, "section": "", "en": "Cause the drinks bring back all the memories", "zh": "一飲帶回所有回憶" },
+    { "start": 18.73, "end": 21.4, "section": "", "en": "Of everything we've been through", "zh": "一同並肩戰勝的事蹟" },
+    { "start": 21.46, "end": 24.15, "section": "", "en": "Toast to the ones here today", "zh": "感激現在依然在我身旁的夥伴們" },
+    { "start": 24.18, "end": 26.62, "section": "", "en": "Toast to the ones that we lost on the way", "zh": "向人生所有的過客舉杯致意" },
+    { "start": 26.66, "end": 29.35, "section": "", "en": "Cause the drinks bring back all the memories", "zh": "一飲帶回所有回憶" },
+    { "start": 29.4, "end": 32.1, "section": "", "en": "And the memories bring back, memories bring back you", "zh": "憶起往事 畫面中總有你的身影" },
+
+    { "start": 32.2, "end": 37.4, "section": "Verse 1", "en": "There's a time that I remember, when I did not know no pain", "zh": "有段記憶 有著不畏世事 橫衝直撞的傻勁" },
+    { "start": 37.45, "end": 42.7, "section": "", "en": "When I believed in forever, and everything would stay the same", "zh": "當時我依舊相信永恆 事物皆不變的道理" },
+    { "start": 42.75, "end": 48.0, "section": "", "en": "Now my heart feel like December when somebody say your name", "zh": "現在聽到你的名字 我就心寒如冰" },
+    { "start": 48.05, "end": 53.3, "section": "", "en": "Cause I can't reach out to call you, but I know I will one day, yeah", "zh": "現在的我還無法鼓起勇氣打給你 但我堅信總有一天我會 耶" },
+
+    { "start": 53.4, "end": 56.0, "section": "Pre-Chorus", "en": "Everybody hurts sometimes", "zh": "奔跑著難免跌倒" },
+    { "start": 56.05, "end": 58.65, "section": "", "en": "Everybody hurts someday, ayy-ayy", "zh": "不經意的失落" },
+    { "start": 58.7, "end": 61.3, "section": "", "en": "But everything gon' be alright", "zh": "但一切都會沒事的" },
+    { "start": 61.35, "end": 64.0, "section": "", "en": "Go and raise a glass and say, ayy", "zh": "闊步向前 舉杯高呼 耶 ~" },
+
+    { "start": 64.1, "end": 66.65, "section": "Chorus", "en": "Here's to the ones that we got", "zh": "舉杯同慶 所有的往事" },
+    { "start": 66.7, "end": 69.25, "section": "", "en": "Cheers to the wish you were here, but you're not", "zh": "眾人的乾杯聲 敲響了對你無盡的思念" },
+    { "start": 69.3, "end": 71.95, "section": "", "en": "Cause the drinks bring back all the memories", "zh": "一飲帶回所有回憶" },
+    { "start": 72.0, "end": 74.6, "section": "", "en": "Of everything we've been through", "zh": "一同並肩戰勝的事蹟" },
+    { "start": 74.65, "end": 77.25, "section": "", "en": "Toast to the ones here today", "zh": "感激現在依然在我身旁的夥伴們" },
+    { "start": 77.3, "end": 79.85, "section": "", "en": "Toast to the ones that we lost on the way", "zh": "向人生所有的過客舉杯致意" },
+    { "start": 79.9, "end": 82.5, "section": "", "en": "Cause the drinks bring back all the memories", "zh": "一飲帶回所有回憶" },
+    { "start": 82.55, "end": 85.2, "section": "", "en": "And the memories bring back, memories bring back you", "zh": "憶起往事 畫面中總有你的身影" },
+
+    { "start": 85.3, "end": 87.9, "section": "Post-Chorus", "en": "Doo-doo, doo-doo-doo-doo", "zh": "嘟-嘟 嘟-嘟-嘟-嘟" },
+    { "start": 87.95, "end": 90.5, "section": "", "en": "Doo-doo-doo-doo, doo-doo-doo-doo", "zh": "嘟-嘟-嘟-嘟 嘟-嘟-嘟-嘟" },
+    { "start": 90.55, "end": 93.15, "section": "", "en": "Doo-doo-doo-doo, doo-doo-doo", "zh": "嘟-嘟-嘟-嘟 嘟-嘟-嘟" },
+    { "start": 93.2, "end": 95.9, "section": "", "en": "Memories bring back, memories bring back you", "zh": "憶起往事 畫面中總有你的身影" },
+
+    { "start": 96.0, "end": 101.2, "section": "Verse 2", "en": "There's a time that I remember when I never felt so lost", "zh": "謹記 當我經歷從未有過的失意" },
+    { "start": 101.25, "end": 106.5, "section": "", "en": "When I felt all of the hatred was too powerful to stop (Ooh, yeah)", "zh": "怨念與憎恨一度使我喪心病狂" },
+    { "start": 106.55, "end": 111.8, "section": "", "en": "Now my heart feel like an ember and it's lighting up the dark", "zh": "現在我的心 在黑暗中燃起一絲微弱的希望" },
+    { "start": 111.85, "end": 117.1, "section": "", "en": "I'll carry these torches for ya that you know I'll never drop, yeah", "zh": "緊握深淵中唯一的繩索 你知道我永遠不會墜落 耶" },
+
+    { "start": 117.2, "end": 119.8, "section": "Pre-Chorus", "en": "Everybody hurts sometimes", "zh": "奔跑著難免跌倒" },
+    { "start": 119.85, "end": 122.45, "section": "", "en": "Everybody hurts someday, ayy-ayy", "zh": "不經意的失落" },
+    { "start": 122.5, "end": 125.1, "section": "", "en": "But everything gon' be alright", "zh": "但一切都會沒事的" },
+    { "start": 125.15, "end": 127.7, "section": "", "en": "Go and raise a glass and say, ayy", "zh": "闊步向前 舉杯高呼 耶 ~" },
+
+    { "start": 127.8, "end": 130.4, "section": "Chorus", "en": "Here's to the ones that we got", "zh": "舉杯同慶 所有的往事" },
+    { "start": 130.45, "end": 133.05, "section": "", "en": "Cheers to the wish you were here, but you're not", "zh": "眾人的乾杯聲 敲響了對你無盡的思念" },
+    { "start": 133.1, "end": 135.7, "section": "", "en": "Cause the drinks bring back all the memories", "zh": "一飲帶回所有回憶" },
+    { "start": 135.75, "end": 138.35, "section": "", "en": "Of everything we've been through", "zh": "一同並肩戰勝的事蹟" },
+    { "start": 138.4, "end": 141.0, "section": "", "en": "Toast to the ones here today", "zh": "感激現在依然在我身旁的夥伴們" },
+    { "start": 141.05, "end": 143.65, "section": "", "en": "Toast to the ones that we lost on the way", "zh": "向人生所有的過客舉杯致意" },
+    { "start": 143.7, "end": 146.3, "section": "", "en": "Cause the drinks bring back all the memories", "zh": "一飲帶回所有回憶" },
+    { "start": 146.35, "end": 148.95, "section": "", "en": "And the memories bring back, memories bring back you", "zh": "憶起往事 畫面中總有你的身影" },
+
+    { "start": 149.0, "end": 151.6, "section": "Outro", "en": "Doo-doo, doo-doo-doo-doo", "zh": "嘟-嘟 嘟-嘟-嘟-嘟" },
+    { "start": 151.65, "end": 154.25, "section": "", "en": "Doo-doo-doo-doo, doo-doo-doo-doo", "zh": "嘟-嘟-嘟-嘟 嘟-嘟-嘟-嘟" },
+    { "start": 154.3, "end": 156.9, "section": "", "en": "Doo-doo-doo-doo, doo-doo-doo", "zh": "嘟-嘟-嘟-嘟 嘟-嘟-嘟" },
+    { "start": 156.95, "end": 159.6, "section": "", "en": "Memories bring back, memories bring back you", "zh": "憶起往事 畫面中總有你的身影" },
+    { "start": 159.65, "end": 162.3, "section": "", "en": "Yeah, yeah, yeah", "zh": "耶 耶 耶" },
+    { "start": 162.35, "end": 165.0, "section": "", "en": "Yeah, yeah, yeah, yeah, yeah, no, no", "zh": "耶 耶 耶 耶 喔喔" },
+    { "start": 165.05, "end": 170.5, "section": "", "en": "Memories bring back, memories bring back you", "zh": "憶起往事 一切仍歷歷在目" }
+  ]
+}
