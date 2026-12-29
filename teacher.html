@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教師工作台 | Barry's LyricTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/teacher.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <a href="./index.html" class="brand-link">
+      <span class="brand-icon">🎵</span>
+      <span>Barry's LyricTube <small style="font-weight:500;color:var(--accent-sky);font-size:0.8rem;">教師工作台</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="./index.html" class="btn btn-sm btn-ghost">← 返回首頁目錄</a>
+    </nav>
+  </header>
+
+  <!-- 通行碼保護 -->
+  <section id="auth-gate" class="auth-gate" style="display:none;">
+    <h2 style="margin:0 0 8px;">🔐 教師工作台驗證</h2>
+    <p style="margin:0 0 16px;font-size:0.88rem;color:var(--text-secondary);">請輸入教師四位數通行碼</p>
+    <form id="gate-form">
+      <input
+        type="password"
+        id="gate-input"
+        class="form-control"
+        style="text-align:center;letter-spacing:0.3em;font-size:1.2rem;"
+        placeholder="••••"
+        maxlength="8"
+        required
+      />
+      <div id="gate-error" style="color:var(--accent-red);font-size:0.82rem;min-height:20px;margin:6px 0;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">登入</button>
+    </form>
+  </section>
+
+  <!-- 教師工作台主體 -->
+  <main id="teacher-app" class="teacher-container" style="display:none;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <select id="load-existing-select" class="form-control" style="width:auto;min-width:260px;"></select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="preview-song-btn" class="btn btn-success">👁️ 暫存並預覽學生頁</button>
+        <button id="teacher-qr-btn" class="btn">📱 產生考卷 QR Code</button>
+        <button id="export-song-btn" class="btn btn-primary">⬇️ 下載歌曲 JSON</button>
+        <button id="export-catalog-btn" class="btn btn-amber">⬇️ 下載更新目錄檔</button>
+      </div>
+    </div>
+
+    <div class="teacher-grid">
+      <!-- 左側欄：基本資料、YouTube 預覽、搜尋與匯入 -->
+      <div>
+        <section class="panel-card">
+          <h3 class="panel-title">1. 歌曲基本資料與 YouTube 來源</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">歌曲名稱</label>
+              <input type="text" id="meta-title" class="form-control" placeholder="例如：Santa Tell Me" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">演唱歌手</label>
+              <input type="text" id="meta-artist" class="form-control" placeholder="例如：Ariana Grande" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">網址代碼 (Slug)</label>
+              <input type="text" id="meta-id" class="form-control" placeholder="例如：santa-tell-me" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">分類</label>
+              <select id="meta-category" class="form-control">
+                <option value="exam">期末英聽必考</option>
+                <option value="holiday">節慶歌曲</option>
+                <option value="pop">流行抒情</option>
+                <option value="other">其他曲目</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">YouTube 影片網址或 ID</label>
+            <input type="text" id="meta-yt" class="form-control" placeholder="貼上 https://www.youtube.com/watch?v=... 或 11 碼 ID" />
+          </div>
+
+          <div class="teacher-yt-box">
+            <div id="teacher-yt-player"></div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h3 class="panel-title">2. 搜尋雙字幕 / 匯入歌詞</h3>
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn active" data-tab="tab-search">🔍 搜尋雙字幕</button>
+            <button type="button" class="tab-btn" data-tab="tab-import">📂 匯入檔案 (.docx/.srt/.lrc)</button>
+            <button type="button" class="tab-btn" data-tab="tab-paste">📋 貼上文字</button>
+          </div>
+
+          <!-- 分頁 1：搜尋 -->
+          <div id="tab-search" class="tab-pane active">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button type="button" id="fetch-yt-subs-btn" class="btn btn-primary" style="width:100%;">
+                🎬 優先抓取 YouTube 官方英／中字幕
+              </button>
+              <div style="display:flex;gap:6px;">
+                <input type="text" id="lrclib-query" class="form-control" placeholder="輸入歌名搜尋 LRCLIB 時間軸..." />
+                <button type="button" id="search-lrclib-btn" class="btn">搜尋</button>
+              </div>
+              <button type="button" id="auto-translate-btn" class="btn btn-sm" style="width:100%;">
+                🌐 自動補上繁中翻譯初稿
+              </button>
+            </div>
+            <div id="search-status" style="margin-top:10px;font-size:0.84rem;color:var(--text-secondary);"></div>
+            <div id="search-results" class="search-results"></div>
+          </div>
+
+          <!-- 分頁 2：匯入檔案 -->
+          <div id="tab-import" class="tab-pane">
+            <div id="file-dropzone" class="dropzone">
+              <div style="font-size:1.5rem;margin-bottom:6px;">📄</div>
+              <div>點擊選擇或拖曳檔案至此</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">
+                支援 Word (.docx)、SRT、LRC、JSON、TXT（自動展開 [Chorus] 與中英對照）
+              </div>
+            </div>
+            <input type="file" id="file-import-input" accept=".docx,.srt,.lrc,.json,.txt" style="display:none;" />
+          </div>
+
+          <!-- 分頁 3：純文字貼上 -->
+          <div id="tab-paste" class="tab-pane">
+            <textarea id="paste-lyrics-input" class="form-control" rows="6" placeholder="貼上中英交替歌詞，例如：&#10;[Chorus]&#10;Here's to the ones that we got&#10;舉杯同慶 所有的往事"></textarea>
+            <button type="button" id="parse-paste-btn" class="btn btn-primary btn-sm" style="width:100%;margin-top:8px;">解析並匯入</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右側欄：時間軸編輯、空白鍵對時與重點單字管理 -->
+      <div>
+        <section class="panel-card">
+          <h3 class="panel-title">
+            <span>3. 歌詞時間軸與對時編輯</span>
+            <span class="badge" id="line-count-badge">0 句</span>
+          </h3>
+
+          <div class="sync-toolbar">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="tap-sync-toggle" class="btn btn-sm btn-primary">⏱️ 空白鍵打點對時</button>
+              <button type="button" id="toggle-vocab-mode-btn" class="btn btn-sm">⭐ 標記必考重點字</button>
+              <button type="button" id="add-line-btn" class="btn btn-sm">＋ 新增一句</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:0.8rem;color:var(--text-secondary);">整體平移(秒)</span>
+              <button type="button" id="offset-minus-btn" class="btn btn-sm">-0.5</button>
+              <input type="number" step="0.1" id="meta-offset" class="time-input" style="width:62px;" value="0" />
+              <button type="button" id="offset-plus-btn" class="btn btn-sm">+0.5</button>
+            </div>
+          </div>
+          <div id="tap-indicator" class="tap-indicator" style="margin-bottom:8px;"></div>
+
+          <div id="editor-lines" class="editor-lines"></div>
+        </section>
+
+        <section class="panel-card">
+          <h3 class="panel-title">
+            <span>4. 必考重點單字表（自動用於底線高亮與克漏字測驗）</span>
+            <span class="badge badge-amber" id="vocab-count-badge">0 字</span>
+          </h3>
+          <div id="vocab-table" class="vocab-table"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script type="module" src="./js/teacher.js"></script>
+</body>
+</html>
