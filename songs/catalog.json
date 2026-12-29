@@ -19,6 +19,16 @@
       "categoryLabel": "期末英聽必考",
       "vocabCount": 12,
       "lineCount": 51
+    },
+    {
+      "id": "last-christmas",
+      "title": "Last Christmas",
+      "artist": "Wham!",
+      "youtubeId": "E8gmARGvPlI",
+      "category": "holiday",
+      "categoryLabel": "節慶歌曲",
+      "vocabCount": 29,
+      "lineCount": 49
     }
   ]
 }

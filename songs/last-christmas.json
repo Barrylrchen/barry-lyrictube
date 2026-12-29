@@ -1,0 +1,451 @@
+{
+  "id": "last-christmas",
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "youtubeId": "E8gmARGvPlI",
+  "category": "holiday",
+  "offset": 0,
+  "vocab": {
+    "gave": {
+      "pos": "verb",
+      "zh": "給予",
+      "phonetic": "/ɡeɪv/"
+    },
+    "next": {
+      "pos": "noun",
+      "zh": "下一個",
+      "phonetic": "/nɛkst/"
+    },
+    "away": {
+      "pos": "verb",
+      "zh": "離開",
+      "phonetic": "/əˈweɪ/"
+    },
+    "save": {
+      "pos": "noun",
+      "zh": "保存",
+      "phonetic": "/seɪv/"
+    },
+    "tears": {
+      "pos": "noun",
+      "zh": "眼淚",
+      "phonetic": "/tiːɹz/"
+    },
+    "special": {
+      "pos": "noun",
+      "zh": "特別",
+      "phonetic": "/ˈspɛ.ʃəl/"
+    },
+    "shy": {
+      "pos": "noun",
+      "zh": "害羞",
+      "phonetic": "/ʃaɪ/"
+    },
+    "once": {
+      "pos": "adverb",
+      "zh": "一旦",
+      "phonetic": "/wɒn(t)s/"
+    },
+    "twice": {
+      "pos": "adverb",
+      "zh": "問了兩次。」",
+      "phonetic": "/twaɪs/"
+    },
+    "keep": {
+      "pos": "noun",
+      "zh": "保留",
+      "phonetic": "/kiːp/"
+    },
+    "distance": {
+      "pos": "noun",
+      "zh": "距離",
+      "phonetic": "/ˈdɪs.təns/"
+    },
+    "catch": {
+      "pos": "noun",
+      "zh": "趕上（公共汽車、火車、飛機等）",
+      "phonetic": "/kæt͡ʃ/"
+    },
+    "eye": {
+      "pos": "noun",
+      "zh": "眼睛",
+      "phonetic": "/aɪ/"
+    },
+    "surprise": {
+      "pos": "noun",
+      "zh": "驚喜",
+      "phonetic": "/səˈpɹaɪz/"
+    },
+    "wrapped": {
+      "pos": "verb",
+      "zh": "包裝",
+      "phonetic": "/ɹæpt/"
+    },
+    "sent": {
+      "pos": "noun",
+      "zh": "發送",
+      "phonetic": "/sɛnt/"
+    },
+    "meant": {
+      "pos": "verb",
+      "zh": "意指",
+      "phonetic": "/ˈmɛnt/"
+    },
+    "fool": {
+      "pos": "noun",
+      "zh": "空盒",
+      "phonetic": "/fuːl/"
+    },
+    "crowded": {
+      "pos": "verb",
+      "zh": "擁擠",
+      "phonetic": "/ˈkɹaʊdɪd/"
+    },
+    "tired": {
+      "pos": "verb",
+      "zh": "疲倦",
+      "phonetic": "/taɪəd/"
+    },
+    "hiding": {
+      "pos": "verb",
+      "zh": "棄保潛逃",
+      "phonetic": "/ˈhaɪdɪŋ/"
+    },
+    "soul": {
+      "pos": "noun",
+      "zh": "靈魂",
+      "phonetic": "/səʊl/"
+    },
+    "thought": {
+      "pos": "verb",
+      "zh": "思想",
+      "phonetic": "/θɔːt/"
+    },
+    "shoulder": {
+      "pos": "noun",
+      "zh": "在肩關節脈輪，左肩關節",
+      "phonetic": "/ˈʃəʊldə/"
+    },
+    "cry": {
+      "pos": "noun",
+      "zh": "哭泣",
+      "phonetic": "/kɹaɪ̯/"
+    },
+    "guess": {
+      "pos": "verb",
+      "zh": "猜...",
+      "phonetic": "/ɡɛs/"
+    },
+    "face": {
+      "pos": "noun",
+      "zh": "面",
+      "phonetic": "/feɪs/"
+    },
+    "heart": {
+      "pos": "noun",
+      "zh": "愛心, 愛心",
+      "phonetic": "/hɑːt/"
+    },
+    "cover": {
+      "pos": "noun",
+      "zh": "封面",
+      "phonetic": "/ˈkʌvə/"
+    }
+  },
+  "lyrics": [
+    {
+      "start": 17.41,
+      "en": "Last Christmas I gave you my heart",
+      "zh": "去年聖誕，我把心交給了你",
+      "section": ""
+    },
+    {
+      "start": 22.29,
+      "en": "But the very next day you gave it away",
+      "zh": "才隔一天，你就把這份心意丟在一旁",
+      "section": ""
+    },
+    {
+      "start": 26.87,
+      "en": "This year, to save me from tears",
+      "zh": "今年，為了不再掉眼淚",
+      "section": ""
+    },
+    {
+      "start": 31.79,
+      "en": "I'll give it to someone special",
+      "zh": "我會把心交給一個特別的人",
+      "section": ""
+    },
+    {
+      "start": 34.98,
+      "en": "Last Christmas I gave you my heart",
+      "zh": "去年聖誕，我把心交給了你",
+      "section": ""
+    },
+    {
+      "start": 42.72,
+      "en": "But the very next day you gave it away",
+      "zh": "才隔一天，你就把這份心意丟在一旁",
+      "section": ""
+    },
+    {
+      "start": 43.52,
+      "en": "This year, to save me from tears",
+      "zh": "今年，為了不再掉眼淚",
+      "section": ""
+    },
+    {
+      "start": 49.08,
+      "en": "I'll give it to someone special",
+      "zh": "我會把心交給一個特別的人",
+      "section": ""
+    },
+    {
+      "start": 72.06,
+      "en": "Once bitten and twice shy",
+      "zh": "被傷過一次，總會學著防備",
+      "section": ""
+    },
+    {
+      "start": 77.05,
+      "en": "I keep my distance, but you still catch my eye",
+      "zh": "我刻意跟你保持距離，卻還是忍不住看你",
+      "section": ""
+    },
+    {
+      "start": 80.57,
+      "en": "Tell me baby, do you recognize me?",
+      "zh": "寶貝，你認得我嗎？",
+      "section": ""
+    },
+    {
+      "start": 85.11,
+      "en": "Well, it's been a year, it doesn't surprise me",
+      "zh": "也是，都過一年了，我也不意外",
+      "section": ""
+    },
+    {
+      "start": 91.16,
+      "en": "Happy Christmas, I wrapped it up and sent it",
+      "zh": "（聖誕快樂）我把心意包好，送給了你",
+      "section": ""
+    },
+    {
+      "start": 94.38,
+      "en": "With a note saying \"I love you\", I meant it",
+      "zh": "我寫了一張「我愛你」的紙條，我是認真的。",
+      "section": ""
+    },
+    {
+      "start": 98.66,
+      "en": "Now I know what a fool I've been",
+      "zh": "現在才知道，自己當時有多傻",
+      "section": ""
+    },
+    {
+      "start": 103.15,
+      "en": "But if you kissed me now, I know you'd fool me again",
+      "zh": "但如果你現在吻我，我知道你會再次欺騙我",
+      "section": ""
+    },
+    {
+      "start": 107.83,
+      "en": "Last Christmas I gave you my heart",
+      "zh": "去年聖誕，我把心交給了你",
+      "section": ""
+    },
+    {
+      "start": 111.14,
+      "en": "But the very next day you gave it away",
+      "zh": "才隔一天，你就把這份心意丟在一旁",
+      "section": ""
+    },
+    {
+      "start": 115.9,
+      "en": "This year, to save me from tears",
+      "zh": "今年，為了不再掉眼淚",
+      "section": ""
+    },
+    {
+      "start": 120.59,
+      "en": "I'll give it to someone special",
+      "zh": "我會把心交給一個特別的人",
+      "section": ""
+    },
+    {
+      "start": 125.84,
+      "en": "Last Christmas I gave you my heart",
+      "zh": "去年聖誕，我把心交給了你",
+      "section": ""
+    },
+    {
+      "start": 129.5,
+      "en": "But the very next day you gave it away",
+      "zh": "才隔一天，你就把這份心意丟在一旁",
+      "section": ""
+    },
+    {
+      "start": 134.94,
+      "en": "This year, to save me from tears",
+      "zh": "今年，為了不再掉眼淚",
+      "section": ""
+    },
+    {
+      "start": 139.38,
+      "en": "I'll give it to someone special",
+      "zh": "我會把心交給一個特別的人",
+      "section": ""
+    },
+    {
+      "start": 143.81,
+      "en": "Ooh",
+      "zh": "喔…",
+      "section": ""
+    },
+    {
+      "start": 147.87,
+      "en": "Oh, oh, baby",
+      "zh": "噢，噢，寶貝",
+      "section": ""
+    },
+    {
+      "start": 162.05,
+      "en": "A crowded room, friends with tired eyes",
+      "zh": "房間裡擠滿了人，朋友們都一臉疲憊",
+      "section": ""
+    },
+    {
+      "start": 166.87,
+      "en": "I'm hiding from you and your soul of ice",
+      "zh": "我躲著你，也躲著你那顆冰冷的心",
+      "section": ""
+    },
+    {
+      "start": 171.93,
+      "en": "My God, I thought you were someone to rely on",
+      "zh": "天啊，我還以為你是可以依靠的人",
+      "section": ""
+    },
+    {
+      "start": 175.05,
+      "en": "Me? I guess I was a shoulder to cry on",
+      "zh": "而我呢？大概只是你難過時能靠一下的肩膀",
+      "section": ""
+    },
+    {
+      "start": 180.04,
+      "en": "A face on a lover with a fire in his heart",
+      "zh": "一張戀人的臉，一顆為愛燃燒的心",
+      "section": ""
+    },
+    {
+      "start": 184.03,
+      "en": "A man under cover, but you tore me apart",
+      "zh": "我偽裝成別人，但你卻把我撕裂",
+      "section": ""
+    },
+    {
+      "start": 188.15,
+      "en": "Oh, oh now I've found a real love",
+      "zh": "噢，噢，現在我找到了真愛",
+      "section": ""
+    },
+    {
+      "start": 195.61,
+      "en": "You'll never fool me again",
+      "zh": "你再也騙不了我了",
+      "section": ""
+    },
+    {
+      "start": 197.9,
+      "en": "Last Christmas I gave you my heart",
+      "zh": "去年聖誕，我把心交給了你",
+      "section": ""
+    },
+    {
+      "start": 201.61,
+      "en": "But the very next day you gave it away",
+      "zh": "才隔一天，你就把這份心意丟在一旁",
+      "section": ""
+    },
+    {
+      "start": 205.92,
+      "en": "This year, to save me from tears",
+      "zh": "今年，為了不再掉眼淚",
+      "section": ""
+    },
+    {
+      "start": 211.53,
+      "en": "I'll give it to someone special, special",
+      "zh": "我會把心交給一個特別的人（特別的人）",
+      "section": ""
+    },
+    {
+      "start": 215.29,
+      "en": "Last Christmas I gave you my heart",
+      "zh": "去年聖誕，我把心交給了你",
+      "section": ""
+    },
+    {
+      "start": 219.39,
+      "en": "But the very next day you gave it away",
+      "zh": "才隔一天，你就把這份心意丟在一旁",
+      "section": ""
+    },
+    {
+      "start": 223.98,
+      "en": "This year, to save me from tears",
+      "zh": "今年，為了不再掉眼淚",
+      "section": ""
+    },
+    {
+      "start": 230.15,
+      "en": "I'll give it to someone special",
+      "zh": "我會把心交給一個特別的人",
+      "section": ""
+    },
+    {
+      "start": 231.81,
+      "en": "Special",
+      "zh": "特別的人",
+      "section": ""
+    },
+    {
+      "start": 233.64,
+      "en": "A face on a lover with a fire in his heart (I gave you mine)",
+      "zh": "情人的臉上帶著一顆火熱的心（我把我的心交給你）",
+      "section": ""
+    },
+    {
+      "start": 238.14,
+      "en": "A man under cover but you tore him apart",
+      "zh": "一個藏在偽裝下的男人，卻被你傷得支離破碎",
+      "section": ""
+    },
+    {
+      "start": 242.07,
+      "en": "Maybe next year I'll give it to someone",
+      "zh": "也許明年我會送給別人。",
+      "section": ""
+    },
+    {
+      "start": 249.09,
+      "en": "I'll give it to someone special",
+      "zh": "我會把心交給一個特別的人",
+      "section": ""
+    },
+    {
+      "start": 252.78,
+      "en": "Special",
+      "zh": "特別的人",
+      "section": ""
+    },
+    {
+      "start": 257.2,
+      "en": "So long",
+      "zh": "再見",
+      "section": ""
+    }
+  ]
+}
