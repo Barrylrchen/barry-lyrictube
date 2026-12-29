@@ -1,0 +1,73 @@
+{
+  "id": "santa-tell-me",
+  "title": "Santa Tell Me",
+  "artist": "Ariana Grande",
+  "youtubeId": "nlR0MkrRklg",
+  "category": "exam",
+  "offset": 0,
+  "vocab": {
+    "really": { "pos": "adv.", "phonetic": "/ˈrɪəli/", "zh": "真的、確實" },
+    "cares": { "pos": "v.", "phonetic": "/kɛrz/", "zh": "在乎、關心（care 的第三人稱單數）" },
+    "focus": { "pos": "v.", "phonetic": "/ˈfoʊkəs/", "zh": "專心、集中注意力" },
+    "blasting": { "pos": "v.", "phonetic": "/ˈblæstɪŋ/", "zh": "大聲播放、響徹" },
+    "mood": { "pos": "n.", "phonetic": "/muːd/", "zh": "心情、興致、氛圍" },
+    "avoiding": { "pos": "v.", "phonetic": "/əˈvɔɪdɪŋ/", "zh": "避開、迴避（avoid 的進行式）" },
+    "mistletoe": { "pos": "n.", "phonetic": "/ˈmɪsəltoʊ/", "zh": "槲寄生（聖誕節在下方親吻的植物）" },
+    "alone": { "pos": "adj.", "phonetic": "/əˈloʊn/", "zh": "孤單的、獨自一人" },
+    "fling": { "pos": "n.", "phonetic": "/flɪŋ/", "zh": "短暫的戀情、一時的迷戀" },
+    "beside": { "pos": "prep.", "phonetic": "/bɪˈsaɪd/", "zh": "在……旁邊" },
+    "fireplace": { "pos": "n.", "phonetic": "/ˈfaɪərpleɪs/", "zh": "壁爐" },
+    "smart": { "pos": "adj.", "phonetic": "/smɑːrt/", "zh": "聰明的、理智謹慎的" }
+  },
+  "lyrics": [
+    { "start": 11.4, "end": 15.5, "section": "Chorus", "en": "Santa, tell me if you're really there", "zh": "聖誕老人，告訴我，你是否真的存在" },
+    { "start": 15.52, "end": 21.0, "section": "", "en": "Don't make me fall in love again if he won't be here next year", "zh": "若他明年不會在身邊就別讓我再次墜入愛河" },
+    { "start": 21.05, "end": 25.2, "section": "", "en": "Santa, tell me if he really cares", "zh": "聖誕老人，告訴我，他是否真的在意？" },
+    { "start": 25.21, "end": 30.8, "section": "", "en": "'Cause I can't give it all away if he won't be here next year", "zh": "若他明年不會在身邊 我就無法傾心付出" },
+
+    { "start": 30.9, "end": 33.4, "section": "Verse 1", "en": "Feeling Christmas all around", "zh": "聖誕節的氣息瀰漫四周" },
+    { "start": 33.42, "end": 35.75, "section": "", "en": "And I'm trying to play it cool", "zh": "我試著假裝冷靜" },
+    { "start": 35.8, "end": 40.45, "section": "", "en": "But it's hard to focus when I see him walking 'cross the room", "zh": "但看到他穿過房間時 我便無法專心" },
+    { "start": 40.5, "end": 43.0, "section": "", "en": "\"Let It Snow\" is blasting out", "zh": "「讓雪飄吧」的旋律響徹耳際" },
+    { "start": 43.05, "end": 45.3, "section": "", "en": "But I won't get in the mood", "zh": "但我無法融入這節奏裡" },
+    { "start": 45.32, "end": 50.0, "section": "", "en": "I'm avoiding every mistletoe until I know it's", "zh": "我迴避每一支槲寄生，直到我確信" },
+
+    { "start": 50.1, "end": 54.65, "section": "Pre-Chorus", "en": "True love that he thinks of", "zh": "他的心中真正的愛" },
+    { "start": 54.68, "end": 58.85, "section": "", "en": "So next Christmas I'm not all alone, boy", "zh": "這樣明年的聖誕，我就不會再孤單了" },
+
+    { "start": 58.91, "end": 63.05, "section": "Chorus", "en": "Santa, tell me if you're really there", "zh": "聖誕老人，告訴我，你是否真的存在" },
+    { "start": 63.1, "end": 68.58, "section": "", "en": "Don't make me fall in love again if he won't be here next year", "zh": "若他明年不會在身邊就別讓我再次墜入愛河" },
+    { "start": 68.62, "end": 72.75, "section": "", "en": "Santa, tell me if he really cares", "zh": "聖誕老人，告訴我，他是否真的在意？" },
+    { "start": 72.79, "end": 78.8, "section": "", "en": "'Cause I can't give it all away if he won't be here next year", "zh": "若他明年不會在身邊 我就無法傾心付出" },
+
+    { "start": 79.0, "end": 81.0, "section": "Verse 2", "en": "I've been down this road before", "zh": "這條路我曾走過" },
+    { "start": 81.05, "end": 83.45, "section": "", "en": "Fell in love on Christmas night", "zh": "那個聖誕之夜我愛上了他" },
+    { "start": 83.5, "end": 88.15, "section": "", "en": "But on New Year's Day, I woke up and he wasn't by my side", "zh": "但新年清晨醒來，他卻不在我的身旁" },
+    { "start": 88.18, "end": 90.65, "section": "", "en": "Now I need someone to hold", "zh": "此刻我渴望有人緊緊相擁" },
+    { "start": 90.7, "end": 92.9, "section": "", "en": "Be my fire in the cold", "zh": "在寒冷中成為我心底的暖火" },
+    { "start": 92.95, "end": 97.7, "section": "", "en": "But it's hard to tell if this is just a fling or if it's", "zh": "但我無法分辨這是短暫的愛，還是" },
+
+    { "start": 97.75, "end": 102.25, "section": "Pre-Chorus", "en": "True love that he thinks of", "zh": "他的心中真正的愛" },
+    { "start": 102.3, "end": 106.48, "section": "", "en": "So next Christmas I'm not all alone, boy", "zh": "這樣明年的聖誕，我就不會再孤單了" },
+
+    { "start": 106.52, "end": 110.68, "section": "Chorus", "en": "Santa, tell me if you're really there", "zh": "聖誕老人，告訴我，你是否真的存在" },
+    { "start": 110.72, "end": 116.22, "section": "", "en": "Don't make me fall in love again if he won't be here next year", "zh": "若他明年不會在身邊就別讓我再次墜入愛河" },
+    { "start": 116.28, "end": 120.38, "section": "", "en": "Santa, tell me if he really cares", "zh": "聖誕老人，告訴我，他是否真的在意？" },
+    { "start": 120.41, "end": 126.4, "section": "", "en": "'Cause I can't give it all away if he won't be here next year", "zh": "若他明年不會在身邊 我就無法傾心付出" },
+
+    { "start": 126.5, "end": 131.4, "section": "Bridge", "en": "Oh, I wanna have him beside me, like oh-woo-oh", "zh": "我想讓他伴我左右，就像夢裡那樣" },
+    { "start": 131.45, "end": 136.08, "section": "", "en": "On the 25th, by that fireplace, oh-woo-oh", "zh": "十二月二十五日，我倆在壁爐旁" },
+    { "start": 136.12, "end": 139.4, "section": "", "en": "But I don't want a new broken heart", "zh": "但我不想再承受心碎" },
+    { "start": 139.45, "end": 142.0, "section": "", "en": "This year I've got to be smart", "zh": "今年我得更加小心翼翼" },
+    { "start": 142.05, "end": 148.5, "section": "", "en": "Oh, baby, if he will be, if he will be here", "zh": "oh 寶貝，他是否會在我身旁" },
+    { "start": 148.6, "end": 150.6, "section": "", "en": "Oh, woah", "zh": "喔 喔" },
+
+    { "start": 150.7, "end": 154.85, "section": "Chorus", "en": "Santa, tell me if you're really there", "zh": "聖誕老人，告訴我，你是否真的存在" },
+    { "start": 154.9, "end": 160.4, "section": "", "en": "Don't make me fall in love again if he won't be here next year", "zh": "若他明年不會在身邊就別讓我再次墜入愛河" },
+    { "start": 160.45, "end": 164.55, "section": "", "en": "Santa, tell me if he really cares", "zh": "聖誕老人，告訴我，他是否真的在意？" },
+    { "start": 164.6, "end": 170.0, "section": "", "en": "'Cause I can't give it all away if he won't be here next year", "zh": "若他明年不會在身邊 我就無法傾心付出" },
+
+    { "start": 170.1, "end": 175.7, "section": "Outro Chorus", "en": "Santa, tell me if you're really there", "zh": "聖誕老人，告訴我，你是否真的存在" },
+    { "start": 175.8, "end": 182.5, "section": "", "en": "Santa, tell me if he really cares", "zh": "聖誕老人，告訴我，他是否真的在意？" }
+  ]
+}
