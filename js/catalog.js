@@ -1,6 +1,7 @@
 import {
   SITE_CONFIG,
   getLocalSongs,
+  deleteLocalSong,
   getSongPageUrl,
   escapeHtml
 } from './config.js';
@@ -22,13 +23,17 @@ async function loadCatalog() {
     console.warn('讀取 songs/catalog.json 失敗:', err);
   }
 
-  // 合併老師本機暫存預覽歌曲
+  // 合併老師本機暫存預覽歌曲：若該首歌已經正式發布於 catalog.json，優先顯示正式版並自動清除舊暫存
   const localMap = getLocalSongs();
   const mergedMap = new Map();
   for (const s of remoteSongs) {
     mergedMap.set(s.id, { ...s, isLocal: false });
+    if (localMap[s.id]) {
+      deleteLocalSong(s.id);
+    }
   }
   for (const [id, song] of Object.entries(localMap)) {
+    if (mergedMap.has(id)) continue;
     mergedMap.set(id, {
       id: song.id,
       title: song.title,
