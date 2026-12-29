@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barry's LyricTube - 英文歌曲期末聽力練習平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/theme.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <a href="./index.html" class="brand-link">
+      <span class="brand-icon">🎵</span>
+      <span>Barry's LyricTube</span>
+    </a>
+    <nav class="nav-links">
+      <button id="teacher-entry-btn" class="btn btn-sm btn-ghost">🔐 教師工作台</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-header">
+      <div>
+        <h1 class="hero-title">英文歌曲聽力練習目錄</h1>
+        <p class="hero-subtitle">點擊歌曲進入同步雙語歌詞練習：支援單句重播、語速調整、單字隨點查字典與克漏字模擬測驗。</p>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="category-pills" id="category-pills"></div>
+      <input
+        type="search"
+        id="song-search"
+        class="search-input"
+        placeholder="搜尋歌名或歌手..."
+        aria-label="搜尋歌名或歌手"
+      />
+    </section>
+
+    <section class="song-grid" id="song-grid">
+      <!-- 由 js/catalog.js 動態載入 -->
+    </section>
+  </main>
+
+  <!-- 教師通行碼驗證彈窗 -->
+  <div class="modal-backdrop" id="passcode-modal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title">🔐 教師工作台登入</h3>
+        <button class="modal-close" id="passcode-close" aria-label="關閉">×</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:0.88rem;color:var(--text-secondary);">
+        請輸入教師四位數通行碼以進入歌詞匯入、時間軸對時與重點單字管理。
+      </p>
+      <form id="passcode-form">
+        <input
+          type="password"
+          id="passcode-input"
+          class="search-input"
+          style="width:100%;letter-spacing:0.3em;text-align:center;font-size:1.15rem;"
+          placeholder="••••"
+          maxlength="8"
+          autocomplete="off"
+          required
+        />
+        <div id="passcode-error" style="color:var(--accent-red);font-size:0.82rem;min-height:20px;margin-top:6px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">進入教師工作台</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script type="module" src="./js/catalog.js"></script>
+</body>
+</html>
