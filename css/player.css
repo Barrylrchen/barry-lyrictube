@@ -1,0 +1,609 @@
+/* 單曲學習頁專屬樣式（仿 Hamer's LyricTube 並強化手機與聽力測驗體驗） */
+
+.player-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+  gap: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 20px 24px;
+  height: calc(100vh - var(--nav-height));
+}
+
+/* 左側：影片與控制區 */
+.video-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.song-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.song-title-group h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.song-title-group p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+}
+
+.video-wrapper iframe,
+#yt-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 聽力控制工具列 */
+.controls-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.control-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.seg-group {
+  display: inline-flex;
+  background: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.seg-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn.active {
+  background: var(--accent-blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 克漏字成績條 */
+.cloze-bar {
+  display: none;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cloze-bar.active {
+  display: flex;
+}
+
+.cloze-score-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fcd34d;
+}
+
+/* 右側：字幕同步播放器 */
+.lyrics-column {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.lyrics-header {
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lyrics-header-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 開關 Switch */
+.toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  background: #334155;
+  border-radius: 999px;
+  transition: background 0.18s;
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s;
+}
+
+.toggle-input {
+  display: none;
+}
+
+.toggle-input:checked + .toggle-switch {
+  background: #0ea5e9;
+}
+
+.toggle-input:checked + .toggle-switch::after {
+  transform: translateX(18px);
+}
+
+/* 歌詞捲動列表 */
+.lyrics-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scroll-behavior: smooth;
+}
+
+.lyrics-section-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-sky);
+  padding: 10px 8px 2px;
+  opacity: 0.85;
+}
+
+.lyric-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.lyric-row:hover {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.lyric-row.active {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  border-color: rgba(147, 197, 253, 0.4);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+}
+
+.lyric-row.active .lyric-zh {
+  color: rgba(241, 245, 249, 0.92);
+}
+
+.lyric-row.active .lyric-time {
+  color: rgba(219, 234, 254, 0.85);
+}
+
+.lyric-loop-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-top: 2px;
+}
+
+.lyric-loop-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.lyric-loop-btn.looping {
+  background: var(--accent-amber);
+  color: #0f172a;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+.lyric-row.active .lyric-loop-btn:not(.looping) {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.lyric-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.lyric-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lyric-en {
+  font-size: 1.03rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--text-primary);
+  word-wrap: break-word;
+}
+
+.lyric-zh {
+  margin-top: 3px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.lyric-time {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* 顯示模式控制 */
+.lyrics-list.mode-en-only .lyric-zh {
+  display: none;
+}
+
+.lyrics-list.mode-blind .lyric-en,
+.lyrics-list.mode-blind .lyric-zh {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 0.2s;
+}
+
+.lyrics-list.mode-blind .lyric-row:hover .lyric-en,
+.lyrics-list.mode-blind .lyric-row:hover .lyric-zh {
+  filter: blur(4px);
+}
+
+/* 英文單字底線（隨選隨查） */
+.lyric-word {
+  display: inline;
+  cursor: pointer;
+  border-bottom: 1.5px dashed rgba(148, 163, 184, 0.42);
+  padding-bottom: 1px;
+  border-radius: 3px;
+  transition: all 0.14s ease;
+}
+
+.lyric-word:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-bottom-color: var(--accent-sky);
+  border-bottom-style: solid;
+}
+
+.lyric-row.active .lyric-word {
+  border-bottom-color: rgba(255, 255, 255, 0.45);
+}
+
+.lyric-row.active .lyric-word:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-bottom-color: #fff;
+}
+
+/* 老師標記的必考重點單字 */
+.lyric-word.vocab-key {
+  border-bottom: 2.5px solid var(--accent-amber);
+  color: #fde68a;
+  padding: 0 2px 1px;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.lyric-word.vocab-key:hover {
+  background: rgba(245, 158, 11, 0.28);
+}
+
+.lyric-row.active .lyric-word.vocab-key {
+  color: #fef08a;
+  background: rgba(250, 204, 21, 0.22);
+  border-bottom-color: #fde047;
+}
+
+/* 克漏字填空輸入框 */
+.cloze-input {
+  display: inline-block;
+  width: 96px;
+  min-width: 64px;
+  max-width: 140px;
+  padding: 2px 6px;
+  margin: 0 2px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  border: 1.5px solid var(--accent-amber);
+  border-radius: 6px;
+  outline: none;
+  vertical-align: baseline;
+}
+
+.cloze-input:focus {
+  border-color: var(--accent-sky);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+.cloze-input.correct {
+  border-color: var(--accent-green);
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+.cloze-input.wrong {
+  border-color: var(--accent-red);
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
+}
+
+.cloze-answer-hint {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.18);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* 彈跳字典視窗 */
+.dict-popover {
+  position: fixed;
+  z-index: 90;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  background: #161f30;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: var(--radius-md);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  padding: 14px 16px;
+  display: none;
+  animation: popIn 0.14s ease-out;
+}
+
+.dict-popover.open {
+  display: block;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dict-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.dict-word {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.dict-phonetic {
+  font-size: 0.85rem;
+  color: var(--accent-sky);
+  margin-top: 2px;
+}
+
+.dict-audio-btn {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent-sky);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dict-audio-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.dict-body {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dict-pos {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+  margin-right: 6px;
+}
+
+.dict-zh-main {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fde68a;
+  line-height: 1.45;
+}
+
+.dict-en-def {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 8px;
+}
+
+.dict-footer {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* 手機版響應式：上方固定影片，下方捲動歌詞 */
+@media (max-width: 960px) {
+  .player-layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 0 0 80px;
+    gap: 0;
+  }
+
+  .video-column {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 30;
+    background: var(--bg-main);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    gap: 8px;
+  }
+
+  .song-header-bar {
+    display: none;
+  }
+
+  .video-wrapper {
+    border-radius: var(--radius-md);
+  }
+
+  .controls-panel {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .lyrics-column {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .lyrics-list {
+    overflow: visible;
+    padding: 10px 10px 100px;
+  }
+
+  .dict-popover {
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: 14px !important;
+    width: auto !important;
+    max-width: none;
+  }
+}
