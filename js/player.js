@@ -31,18 +31,30 @@ function getSongIdFromUrl() {
   return params.get('id') || 'santa-tell-me';
 }
 
+function isPreviewMode() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('preview') === '1';
+}
+
 async function loadSongData(songId) {
-  // 1. 優先檢查老師本機暫存預覽
   const localSongs = getLocalSongs();
+  // 若從教師工作台按「暫存並預覽」(preview=1)，優先讀本機暫存
+  if (isPreviewMode() && localSongs[songId]) {
+    return localSongs[songId];
+  }
+  // 否則優先讀取線上已發布的靜態 JSON 歌曲檔
+  try {
+    const res = await fetch(`./songs/${encodeURIComponent(songId)}.json`, { cache: 'no-cache' });
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch {
+    // 若尚未上架則退回本機暫存
+  }
   if (localSongs[songId]) {
     return localSongs[songId];
   }
-  // 2. 讀取靜態 JSON 歌曲檔
-  const res = await fetch(`./songs/${encodeURIComponent(songId)}.json`, { cache: 'no-cache' });
-  if (!res.ok) {
-    throw new Error(`找不到歌曲資料：${songId}`);
-  }
-  return await res.json();
+  throw new Error(`找不到歌曲資料：${songId}`);
 }
 
 function getLineEndTime(index) {
