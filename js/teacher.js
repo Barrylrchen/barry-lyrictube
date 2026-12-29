@@ -688,7 +688,7 @@ function initTeacherWorkspace() {
     }
     saveLocalSong(songState);
     showToast('已暫存至本機，正在開啟單曲預覽頁...');
-    window.open(`./song.html?id=${encodeURIComponent(songState.id)}`, '_blank');
+    window.open(`./song.html?id=${encodeURIComponent(songState.id)}&preview=1`, '_blank');
   });
 
   // 下載單曲 JSON
