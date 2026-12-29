@@ -1,6 +1,10 @@
 // 教師工作台控制器：搜尋雙字幕（YouTube 官方優先 + LRCLIB）、匯入 Word/SRT/LRC、空白鍵打點對時、重點字標記與匯出
 import {
   SITE_CONFIG,
+  resolveSelectableCategories,
+  saveLocalCategories,
+  normalizeSongCategories,
+  getCategoryLabels,
   getLocalSongs,
   saveLocalSong,
   getSongPageUrl,
@@ -22,6 +26,7 @@ let songState = {
   artist: '',
   youtubeId: '',
   category: 'exam',
+  categories: ['exam'],
   offset: 0,
   vocab: {},
   lyrics: []
@@ -32,6 +37,8 @@ let ytReady = false;
 let tapSyncActive = false;
 let tapIndex = 0;
 let showVocabChips = false;
+let availableCategories = resolveSelectableCategories();
+let editingCategoryId = null;
 
 // 權限驗證
 function checkTeacherAuth() {
@@ -66,12 +73,271 @@ function slugify(str) {
     .replace(/^-+|-+$/g, '') || `song-${Date.now()}`;
 }
 
+function makeCategoryId(label) {
+  const ascii = String(label || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  let base = ascii || `cat-${Date.now().toString(36)}`;
+  let candidate = base;
+  let n = 2;
+  const existing = new Set(availableCategories.map((c) => c.id));
+  while (existing.has(candidate) || candidate === 'all') {
+    candidate = `${base}-${n++}`;
+  }
+  return candidate;
+}
+
+function updateCategoryTriggerSummary() {
+  const summaryEl = document.getElementById('category-dropdown-summary');
+  if (!summaryEl) return;
+  const labels = getCategoryLabels(songState.categories || [], availableCategories);
+  if (!labels.length) {
+    summaryEl.innerHTML = `<span style="color:var(--text-muted);">未選擇分類</span>`;
+    return;
+  }
+  summaryEl.innerHTML = labels
+    .map((label) => `<span class="category-summary-chip">${escapeHtml(label)}</span>`)
+    .join('');
+}
+
+function renderCategoryCheckboxes() {
+  const container = document.getElementById('meta-categories');
+  if (!container) return;
+
+  // 若目前歌曲有不在清單中的舊分類 ID，自動補進清單以免遺失
+  const selectedIds = normalizeSongCategories(songState);
+  selectedIds.forEach((id) => {
+    if (!availableCategories.some((c) => c.id === id)) {
+      availableCategories.push({ id, label: id });
+    }
+  });
+  const selectedSet = new Set(selectedIds);
+
+  container.innerHTML = availableCategories
+    .map((cat) => {
+      const checked = selectedSet.has(cat.id);
+      if (editingCategoryId === cat.id) {
+        return `
+          <div class="category-checkbox-row ${checked ? 'checked' : ''}" data-cat-row="${escapeHtml(cat.id)}">
+            <input
+              type="text"
+              class="form-control category-edit-input"
+              data-edit-input="${escapeHtml(cat.id)}"
+              value="${escapeHtml(cat.label)}"
+              maxlength="24"
+            />
+            <div class="category-row-actions">
+              <button type="button" class="category-icon-btn" data-save-cat="${escapeHtml(cat.id)}" title="儲存名稱">✓</button>
+              <button type="button" class="category-icon-btn" data-cancel-edit="1" title="取消">✕</button>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="category-checkbox-row ${checked ? 'checked' : ''}" data-cat-row="${escapeHtml(cat.id)}">
+          <label class="category-checkbox-label">
+            <input type="checkbox" name="meta-category" value="${escapeHtml(cat.id)}" ${checked ? 'checked' : ''} />
+            <span>${escapeHtml(cat.label)}</span>
+          </label>
+          <div class="category-row-actions">
+            <button type="button" class="category-icon-btn" data-edit-cat="${escapeHtml(cat.id)}" title="更改分類名稱">✏️</button>
+            <button type="button" class="category-icon-btn danger" data-del-cat="${escapeHtml(cat.id)}" title="刪除此分類">🗑️</button>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+    cb.addEventListener('change', () => {
+      cb.closest('.category-checkbox-row')?.classList.toggle('checked', cb.checked);
+      const selected = getSelectedCategories();
+      songState.categories = selected;
+      songState.category = selected[0] || '';
+      updateCategoryTriggerSummary();
+    });
+  });
+
+  container.querySelectorAll('[data-edit-cat]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      editingCategoryId = btn.dataset.editCat;
+      renderCategoryCheckboxes();
+      const inp = container.querySelector(`input[data-edit-input="${CSS.escape(editingCategoryId)}"]`);
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    });
+  });
+
+  const commitEdit = (catId) => {
+    const inp = container.querySelector(`input[data-edit-input="${CSS.escape(catId)}"]`);
+    const newLabel = (inp?.value || '').trim();
+    if (!newLabel) {
+      showToast('分類名稱不能為空');
+      return;
+    }
+    const dup = availableCategories.some((c) => c.id !== catId && c.label === newLabel);
+    if (dup) {
+      showToast('已有相同名稱的分類');
+      return;
+    }
+    const target = availableCategories.find((c) => c.id === catId);
+    if (target) {
+      target.label = newLabel;
+      availableCategories = saveLocalCategories(availableCategories);
+      showToast(`已將分類名稱改為「${newLabel}」`);
+    }
+    editingCategoryId = null;
+    renderCategoryCheckboxes();
+    updateCategoryTriggerSummary();
+  };
+
+  container.querySelectorAll('[data-save-cat]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      commitEdit(btn.dataset.saveCat);
+    });
+  });
+
+  container.querySelectorAll('input[data-edit-input]').forEach((inp) => {
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        commitEdit(inp.dataset.editInput);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        editingCategoryId = null;
+        renderCategoryCheckboxes();
+      }
+    });
+  });
+
+  container.querySelectorAll('[data-cancel-edit]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      editingCategoryId = null;
+      renderCategoryCheckboxes();
+    });
+  });
+
+  container.querySelectorAll('[data-del-cat]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const catId = btn.dataset.delCat;
+      if (availableCategories.length <= 1) {
+        showToast('至少需保留一個分類');
+        return;
+      }
+      const target = availableCategories.find((c) => c.id === catId);
+      if (!confirm(`確定要刪除分類「${target?.label || catId}」嗎？`)) return;
+      availableCategories = saveLocalCategories(availableCategories.filter((c) => c.id !== catId));
+      songState.categories = (songState.categories || []).filter((id) => id !== catId);
+      songState.category = songState.categories[0] || '';
+      renderCategoryCheckboxes();
+      updateCategoryTriggerSummary();
+      showToast(`已刪除分類「${target?.label || catId}」`);
+    });
+  });
+
+  updateCategoryTriggerSummary();
+}
+
+function addNewCategoryFromInput() {
+  const input = document.getElementById('new-category-input');
+  const label = (input?.value || '').trim();
+  if (!label) {
+    showToast('請輸入新分類名稱');
+    input?.focus();
+    return;
+  }
+  const existing = availableCategories.find((c) => c.label === label);
+  if (existing) {
+    if (!songState.categories.includes(existing.id)) {
+      songState.categories = [...songState.categories, existing.id];
+      songState.category = songState.categories[0] || '';
+    }
+    input.value = '';
+    renderCategoryCheckboxes();
+    showToast(`分類「${label}」已存在，已為您勾選`);
+    return;
+  }
+
+  const newCat = { id: makeCategoryId(label), label };
+  availableCategories = saveLocalCategories([...availableCategories, newCat]);
+  songState.categories = [...(songState.categories || []), newCat.id];
+  songState.category = songState.categories[0] || '';
+  input.value = '';
+  renderCategoryCheckboxes();
+  showToast(`已新增並勾選分類「${label}」`);
+}
+
+function setupCategoryDropdown() {
+  const dropdown = document.getElementById('category-dropdown');
+  const trigger = document.getElementById('category-dropdown-trigger');
+  const menu = document.getElementById('category-dropdown-menu');
+  const addBtn = document.getElementById('add-category-btn');
+  const addInput = document.getElementById('new-category-input');
+  if (!dropdown || !trigger || !menu) return;
+
+  const setOpen = (open) => {
+    dropdown.classList.toggle('open', open);
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open && editingCategoryId) {
+      editingCategoryId = null;
+      renderCategoryCheckboxes();
+    }
+  };
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!dropdown.classList.contains('open'));
+  });
+
+  menu.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', () => {
+    if (dropdown.classList.contains('open')) setOpen(false);
+  });
+
+  addBtn?.addEventListener('click', addNewCategoryFromInput);
+  addInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addNewCategoryFromInput();
+    }
+  });
+}
+
+function getSelectedCategories() {
+  if (editingCategoryId) {
+    return [...(songState.categories || [])];
+  }
+  return Array.from(
+    document.querySelectorAll('#meta-categories input[type="checkbox"]:checked')
+  ).map((cb) => cb.value);
+}
+
+function syncCategoryCheckboxes(categories) {
+  songState.categories = categories;
+  songState.category = categories[0] || '';
+  renderCategoryCheckboxes();
+}
+
 function syncFormFromState() {
+  const categories = normalizeSongCategories(songState);
+  songState.categories = categories;
+  songState.category = categories[0] || '';
+
   document.getElementById('meta-title').value = songState.title || '';
   document.getElementById('meta-artist').value = songState.artist || '';
   document.getElementById('meta-id').value = songState.id || '';
   document.getElementById('meta-yt').value = songState.youtubeId || '';
-  document.getElementById('meta-category').value = songState.category || 'exam';
+  syncCategoryCheckboxes(categories);
   document.getElementById('meta-offset').value = String(songState.offset || 0);
   loadYouTubePreview(songState.youtubeId);
   renderEditorLines();
@@ -83,7 +349,9 @@ function syncStateFromForm() {
   songState.artist = document.getElementById('meta-artist').value.trim();
   songState.id = document.getElementById('meta-id').value.trim() || slugify(songState.title);
   songState.youtubeId = extractYouTubeId(document.getElementById('meta-yt').value);
-  songState.category = document.getElementById('meta-category').value;
+  const selectedCategories = getSelectedCategories();
+  songState.categories = selectedCategories;
+  songState.category = selectedCategories[0] || '';
   songState.offset = Number(document.getElementById('meta-offset').value) || 0;
 }
 
@@ -487,6 +755,10 @@ async function populateExistingSongsDropdown() {
     const res = await fetch('./songs/catalog.json', { cache: 'no-cache' });
     if (res.ok) {
       const data = await res.json();
+      if (Array.isArray(data.categories) && data.categories.length) {
+        availableCategories = resolveSelectableCategories(data.categories);
+        renderCategoryCheckboxes();
+      }
       list = data.songs || [];
     }
   } catch {
@@ -504,6 +776,8 @@ async function populateExistingSongsDropdown() {
 }
 
 function initTeacherWorkspace() {
+  setupCategoryDropdown();
+  renderCategoryCheckboxes();
   populateExistingSongsDropdown();
 
   // 分頁切換
@@ -578,7 +852,13 @@ function initTeacherWorkspace() {
         showToast(`成功匯入 Word 歌詞（共 ${parsed.lyrics.length} 句，已自動展開重複副歌）！`);
       } else if (name.endsWith('.json')) {
         const data = JSON.parse(await file.text());
-        songState = { ...songState, ...data };
+        const normalizedCats = normalizeSongCategories(data);
+        songState = {
+          ...songState,
+          ...data,
+          categories: normalizedCats,
+          category: normalizedCats[0] || ''
+        };
         syncFormFromState();
         showToast(`已匯入 JSON 歌曲檔：${songState.title || file.name}`);
       } else if (name.endsWith('.srt')) {
@@ -712,14 +992,17 @@ function initTeacherWorkspace() {
     } catch {
       // 忽略
     }
-    const catObj = SITE_CONFIG.categories.find((c) => c.id === songState.category);
+    const categories = songState.categories || [];
+    const categoryLabels = getCategoryLabels(categories, availableCategories);
     const summary = {
       id: songState.id,
       title: songState.title,
       artist: songState.artist,
       youtubeId: songState.youtubeId,
-      category: songState.category,
-      categoryLabel: catObj ? catObj.label : '期末英聽必考',
+      category: categories[0] || '',
+      categories,
+      categoryLabel: categoryLabels[0] || '未分類',
+      categoryLabels,
       vocabCount: Object.keys(songState.vocab || {}).length,
       lineCount: songState.lyrics.length
     };
@@ -727,8 +1010,22 @@ function initTeacherWorkspace() {
     if (idx >= 0) catalog.songs[idx] = summary;
     else catalog.songs.push(summary);
 
+    // 同步將最新分類清單寫入 catalog.json，並更新所有既有歌曲的分類標籤名稱
+    catalog.categories = availableCategories;
+    catalog.songs = catalog.songs.map((s) => {
+      const sCats = normalizeSongCategories(s);
+      const sLabels = getCategoryLabels(sCats, availableCategories);
+      return {
+        ...s,
+        category: sCats[0] || '',
+        categories: sCats,
+        categoryLabel: sLabels[0] || '未分類',
+        categoryLabels: sLabels
+      };
+    });
+
     downloadJson('catalog.json', catalog);
-    showToast('已下載更新後的 catalog.json（請覆蓋 songs/catalog.json）');
+    showToast('已下載更新後的 catalog.json（含最新分類清單，請覆蓋 songs/catalog.json）');
   });
 
   // 產生 QR Code

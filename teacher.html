@@ -75,13 +75,32 @@
               <input type="text" id="meta-id" class="form-control" placeholder="例如：santa-tell-me" />
             </div>
             <div class="form-group">
-              <label class="form-label">分類</label>
-              <select id="meta-category" class="form-control">
-                <option value="exam">期末英聽必考</option>
-                <option value="holiday">節慶歌曲</option>
-                <option value="pop">流行抒情</option>
-                <option value="other">其他曲目</option>
-              </select>
+              <label class="form-label">分類（可複選／新增／編輯）</label>
+              <div id="category-dropdown" class="category-dropdown">
+                <button
+                  type="button"
+                  id="category-dropdown-trigger"
+                  class="form-control category-dropdown-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span id="category-dropdown-summary" class="category-dropdown-summary">請選擇分類</span>
+                  <span class="category-dropdown-arrow">▾</span>
+                </button>
+                <div id="category-dropdown-menu" class="category-dropdown-menu" role="listbox" aria-multiselectable="true">
+                  <div id="meta-categories" class="category-checkbox-list"></div>
+                  <div class="category-add-row">
+                    <input
+                      type="text"
+                      id="new-category-input"
+                      class="form-control category-add-input"
+                      placeholder="輸入新增分類名稱..."
+                      maxlength="24"
+                    />
+                    <button type="button" id="add-category-btn" class="btn btn-sm btn-primary">＋ 新增</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="form-group">

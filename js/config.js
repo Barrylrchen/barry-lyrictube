@@ -9,6 +9,8 @@ export const SITE_CONFIG = {
   dictCacheKey: 'barry_lyrictube_dict_cache_v1',
   // 教師工作台登入狀態 key (sessionStorage)
   teacherAuthKey: 'barry_lyrictube_teacher_auth_v1',
+  // 自訂與編輯後的分類清單 key (localStorage)
+  categoriesKey: 'barry_lyrictube_categories_v1',
   // 選用：若部署至 Vercel，會自動呼叫同網域的 /api/youtube-captions
   youtubeCaptionsApi: './api/youtube-captions',
   categories: [
@@ -19,6 +21,74 @@ export const SITE_CONFIG = {
     { id: 'other', label: '其他曲目' }
   ]
 };
+
+export function getDefaultSelectableCategories() {
+  return SITE_CONFIG.categories
+    .filter((c) => c.id !== 'all')
+    .map((c) => ({ id: c.id, label: c.label }));
+}
+
+export function getLocalCategories() {
+  try {
+    const raw = localStorage.getItem(SITE_CONFIG.categoriesKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return null;
+    return parsed
+      .filter((c) => c && typeof c.id === 'string' && c.id && c.id !== 'all' && typeof c.label === 'string' && c.label.trim())
+      .map((c) => ({ id: c.id.trim(), label: c.label.trim() }));
+  } catch {
+    return null;
+  }
+}
+
+export function saveLocalCategories(categories) {
+  const clean = (Array.isArray(categories) ? categories : [])
+    .filter((c) => c && c.id && c.id !== 'all' && c.label && c.label.trim())
+    .map((c) => ({ id: String(c.id).trim(), label: String(c.label).trim() }));
+  localStorage.setItem(SITE_CONFIG.categoriesKey, JSON.stringify(clean));
+  return clean;
+}
+
+// 取得可選分類清單（優先使用本機最新編輯，其次 catalog.json，最後預設清單）
+export function resolveSelectableCategories(remoteCategories = null) {
+  const local = getLocalCategories();
+  const remote = Array.isArray(remoteCategories)
+    ? remoteCategories
+        .filter((c) => c && c.id && c.id !== 'all' && c.label && c.label.trim())
+        .map((c) => ({ id: String(c.id).trim(), label: String(c.label).trim() }))
+    : null;
+
+  if (local && local.length) {
+    return local;
+  }
+  if (remote && remote.length) {
+    return remote;
+  }
+  return getDefaultSelectableCategories();
+}
+
+// 取得歌曲的分類 ID 陣列（相容舊版單一 category 字串與新版 categories 陣列）
+export function normalizeSongCategories(song) {
+  if (Array.isArray(song?.categories)) {
+    return [...new Set(song.categories.map((c) => String(c || '').trim()).filter((c) => c && c !== 'all'))];
+  }
+  if (typeof song?.category === 'string' && song.category.trim() && song.category.trim() !== 'all') {
+    return [song.category.trim()];
+  }
+  return ['exam'];
+}
+
+// 將分類 ID 陣列轉成顯示標籤陣列
+export function getCategoryLabels(categories, availableCategories = null) {
+  const list = Array.isArray(availableCategories) && availableCategories.length
+    ? availableCategories
+    : resolveSelectableCategories();
+  const labelMap = new Map(list.map((c) => [c.id, c.label]));
+  return (Array.isArray(categories) ? categories : [])
+    .map((id) => labelMap.get(id) || id)
+    .filter(Boolean);
+}
 
 // 從 localStorage 讀取老師暫存的本機歌曲（方便未匯出前即時預覽）
 export function getLocalSongs() {

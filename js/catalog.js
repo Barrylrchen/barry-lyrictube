@@ -1,5 +1,8 @@
 import {
   SITE_CONFIG,
+  resolveSelectableCategories,
+  normalizeSongCategories,
+  getCategoryLabels,
   getLocalSongs,
   deleteLocalSong,
   getSongPageUrl,
@@ -8,40 +11,58 @@ import {
 import { openQrModal, showToast } from './qrcode-modal.js';
 
 let allSongs = [];
+let selectableCategories = resolveSelectableCategories();
 let activeCategory = 'all';
 let searchKeyword = '';
 
 async function loadCatalog() {
   let remoteSongs = [];
+  let remoteCategories = null;
   try {
     const res = await fetch('./songs/catalog.json', { cache: 'no-cache' });
     if (res.ok) {
       const data = await res.json();
       remoteSongs = Array.isArray(data.songs) ? data.songs : [];
+      if (Array.isArray(data.categories) && data.categories.length) {
+        remoteCategories = data.categories;
+      }
     }
   } catch (err) {
     console.warn('讀取 songs/catalog.json 失敗:', err);
   }
 
+  selectableCategories = resolveSelectableCategories(remoteCategories);
+  renderCategories();
+
   // 合併老師本機暫存預覽歌曲：若該首歌已經正式發布於 catalog.json，優先顯示正式版並自動清除舊暫存
   const localMap = getLocalSongs();
   const mergedMap = new Map();
   for (const s of remoteSongs) {
-    mergedMap.set(s.id, { ...s, isLocal: false });
+    const categories = normalizeSongCategories(s);
+    const categoryLabels = getCategoryLabels(categories, selectableCategories);
+    mergedMap.set(s.id, {
+      ...s,
+      categories,
+      categoryLabels,
+      isLocal: false
+    });
     if (localMap[s.id]) {
       deleteLocalSong(s.id);
     }
   }
   for (const [id, song] of Object.entries(localMap)) {
     if (mergedMap.has(id)) continue;
+    const categories = normalizeSongCategories(song);
+    const categoryLabels = getCategoryLabels(categories, selectableCategories);
     mergedMap.set(id, {
       id: song.id,
       title: song.title,
       artist: song.artist,
       youtubeId: song.youtubeId,
-      category: song.category || 'exam',
-      categoryLabel:
-        SITE_CONFIG.categories.find((c) => c.id === song.category)?.label || '期末英聽必考',
+      category: categories[0] || '',
+      categories,
+      categoryLabel: categoryLabels[0] || '未分類',
+      categoryLabels,
       vocabCount: Object.keys(song.vocab || {}).length,
       lineCount: (song.lyrics || []).length,
       isLocal: true
@@ -54,10 +75,14 @@ async function loadCatalog() {
 
 function renderCategories() {
   const wrap = document.getElementById('category-pills');
-  wrap.innerHTML = SITE_CONFIG.categories
+  const allCats = [{ id: 'all', label: '全部歌曲' }, ...selectableCategories];
+  if (activeCategory !== 'all' && !allCats.some((c) => c.id === activeCategory)) {
+    activeCategory = 'all';
+  }
+  wrap.innerHTML = allCats
     .map(
       (cat) => `
-      <button class="pill ${cat.id === activeCategory ? 'active' : ''}" data-cat="${cat.id}">
+      <button class="pill ${cat.id === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat.id)}">
         ${escapeHtml(cat.label)}
       </button>
     `
@@ -78,7 +103,9 @@ function renderSongs() {
   const kw = searchKeyword.trim().toLowerCase();
 
   const filtered = allSongs.filter((s) => {
-    const matchCat = activeCategory === 'all' || s.category === activeCategory;
+    const matchCat =
+      activeCategory === 'all' ||
+      (Array.isArray(s.categories) ? s.categories.includes(activeCategory) : s.category === activeCategory);
     const matchKw =
       !kw ||
       (s.title || '').toLowerCase().includes(kw) ||
@@ -104,7 +131,11 @@ function renderSongs() {
           <a href="${songUrl}" class="song-thumb-wrap">
             <img class="song-thumb" src="${thumb}" alt="${escapeHtml(song.title)}" loading="lazy" />
             <div class="song-thumb-overlay">
-              <span class="badge">${escapeHtml(song.categoryLabel || '精選曲目')}</span>
+              <div class="song-thumb-badges">
+                ${(song.categoryLabels?.length ? song.categoryLabels : [song.categoryLabel || '精選曲目'])
+                  .map((label) => `<span class="badge">${escapeHtml(label)}</span>`)
+                  .join('')}
+              </div>
               ${song.isLocal ? '<span class="badge badge-green">本機預覽</span>' : ''}
             </div>
           </a>
