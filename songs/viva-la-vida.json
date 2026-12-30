@@ -1,0 +1,500 @@
+{
+  "id": "viva-la-vida",
+  "title": "Viva La Vida",
+  "artist": "Coldplay",
+  "youtubeId": "dvgZkm1xWPE",
+  "category": "exam",
+  "categories": [
+    "exam",
+    "pop"
+  ],
+  "offset": 0,
+  "vocab": {
+    "world": {
+      "pos": "noun",
+      "zh": "世界",
+      "phonetic": "/wɝld/"
+    },
+    "rule": {
+      "pos": "noun",
+      "zh": "規則",
+      "phonetic": "/ɹuːl/"
+    },
+    "rise": {
+      "pos": "verb",
+      "zh": "上升",
+      "phonetic": "/ɹaɪs/"
+    },
+    "seas": {
+      "pos": "noun",
+      "zh": "海洋",
+      "phonetic": "/siːz/"
+    },
+    "alone": {
+      "pos": "adjective",
+      "zh": "獨自一人",
+      "phonetic": "/əˈləʊn/"
+    },
+    "sleep": {
+      "pos": "verb",
+      "zh": "睡眠",
+      "phonetic": "/sliːp/"
+    },
+    "sweep": {
+      "pos": "noun",
+      "zh": "整理",
+      "phonetic": "/swiːp/"
+    },
+    "dice": {
+      "pos": "noun",
+      "zh": "骰子",
+      "phonetic": "/daɪs/"
+    },
+    "roll": {
+      "pos": "noun",
+      "zh": "小圈麵包",
+      "phonetic": "/ɹəʊl/"
+    },
+    "listened": {
+      "pos": "verb",
+      "zh": "邊聆聽著。",
+      "phonetic": "/ˈlɪsn̩d/"
+    },
+    "crowd": {
+      "pos": "noun",
+      "zh": "人群",
+      "phonetic": "/kɹaʊd/"
+    },
+    "sing": {
+      "pos": "noun",
+      "zh": "唱歌",
+      "phonetic": "/sɪŋ/"
+    },
+    "dead": {
+      "pos": "noun",
+      "zh": "死亡",
+      "phonetic": "/diːd/"
+    },
+    "minute": {
+      "pos": "noun",
+      "zh": "分",
+      "phonetic": "/ˈmɪnɪt/"
+    },
+    "held": {
+      "pos": "verb",
+      "zh": "撥打完成",
+      "phonetic": "/ˈhɛld/"
+    },
+    "key": {
+      "pos": "noun",
+      "zh": "鑰匙",
+      "phonetic": "/kiː/"
+    },
+    "closed": {
+      "pos": "verb",
+      "zh": "已關閉",
+      "phonetic": "/kləʊzd/"
+    },
+    "walls": {
+      "pos": "noun",
+      "zh": "包圍，",
+      "phonetic": "/wɔːlz/"
+    },
+    "castles": {
+      "pos": "noun",
+      "zh": "城堡",
+      "phonetic": ""
+    },
+    "stand": {
+      "pos": "noun",
+      "zh": "維持不變 remain",
+      "phonetic": "/stænd/"
+    },
+    "salt": {
+      "pos": "noun",
+      "zh": "進行 Salt 處理",
+      "phonetic": "/sɔlt/"
+    },
+    "sand": {
+      "pos": "noun",
+      "zh": "沙子",
+      "phonetic": "/sænd/"
+    },
+    "hear": {
+      "pos": "verb",
+      "zh": "審理",
+      "phonetic": "/hɪə(ɹ)/"
+    },
+    "singing": {
+      "pos": "verb",
+      "zh": "歌唱",
+      "phonetic": "/ˈsɪŋɪŋ/"
+    },
+    "mirror": {
+      "pos": "noun",
+      "zh": "鏡像",
+      "phonetic": "/ˈmɘ.ɹɘ/"
+    },
+    "field": {
+      "pos": "noun",
+      "zh": "欄位",
+      "phonetic": "/fiːld/"
+    },
+    "explain": {
+      "pos": "verb",
+      "zh": "說明",
+      "phonetic": "/ɛkˈspleɪn/"
+    },
+    "never": {
+      "pos": "adverb",
+      "zh": "尚未執行",
+      "phonetic": "/ˈnɛv.ə(ɹ)/"
+    },
+    "honest": {
+      "pos": "verb",
+      "zh": "誠實",
+      "phonetic": "/ˈɒnɪst/"
+    },
+    "wild": {
+      "pos": "noun",
+      "zh": "非常生氣 (to-inf)；狂熱；激昂；",
+      "phonetic": "/waɪld/"
+    },
+    "wind": {
+      "pos": "noun",
+      "zh": "風的位置。",
+      "phonetic": "/ˈwaɪnd/"
+    },
+    "blew": {
+      "pos": "verb",
+      "zh": "爆缸",
+      "phonetic": "/bluː/"
+    },
+    "windows": {
+      "pos": "noun",
+      "zh": "窗戶",
+      "phonetic": "/ˈwɪndəʊz/"
+    },
+    "drums": {
+      "pos": "noun",
+      "zh": "鼓",
+      "phonetic": "/dɹʌmz/"
+    },
+    "sound": {
+      "pos": "adjective",
+      "zh": "合理",
+      "phonetic": "/saʊnd/"
+    },
+    "believe": {
+      "pos": "verb",
+      "zh": "相信",
+      "phonetic": "/bɪˈliːv/"
+    },
+    "become": {
+      "pos": "verb",
+      "zh": "成為",
+      "phonetic": "/bəˈkʊm/"
+    },
+    "wait": {
+      "pos": "noun",
+      "zh": "等一下",
+      "phonetic": "/weɪt/"
+    },
+    "head": {
+      "pos": "noun",
+      "zh": "頭部",
+      "phonetic": "/hɛd/"
+    },
+    "plate": {
+      "pos": "noun",
+      "zh": "片",
+      "phonetic": "/pleɪt/"
+    },
+    "puppet": {
+      "pos": "noun",
+      "zh": "木偶戲",
+      "phonetic": "/ˈpʌpɪt/"
+    },
+    "want": {
+      "pos": "noun",
+      "zh": "要",
+      "phonetic": "/wɔnt/"
+    },
+    "know": {
+      "pos": "noun",
+      "zh": "知道",
+      "phonetic": "/nəʊ/"
+    },
+    "call": {
+      "pos": "noun",
+      "zh": "致電",
+      "phonetic": "/kɔːɫ/"
+    }
+  },
+  "lyrics": [
+    {
+      "start": 13.17,
+      "en": "I used to rule the world",
+      "zh": "我曾經統治世界",
+      "section": ""
+    },
+    {
+      "start": 16.83,
+      "en": "Seas would rise when I gave the word",
+      "zh": "只要我一聲令下，海水就會上漲",
+      "section": ""
+    },
+    {
+      "start": 19.5,
+      "en": "Now in the morning, I sleep alone",
+      "zh": "現在早上，我獨自入睡",
+      "section": ""
+    },
+    {
+      "start": 23.93,
+      "en": "Sweep the streets I used to own",
+      "zh": "走過我曾經擁有的街道",
+      "section": ""
+    },
+    {
+      "start": 40.6,
+      "en": "I used to roll the dice",
+      "zh": "我以前會擲骰子",
+      "section": ""
+    },
+    {
+      "start": 44.72,
+      "en": "Feel the fear in my enemy's eyes",
+      "zh": "感受敵人眼中的恐懼",
+      "section": ""
+    },
+    {
+      "start": 47.93,
+      "en": "Listened as the crowd would sing",
+      "zh": "聽著群眾高聲歌唱",
+      "section": ""
+    },
+    {
+      "start": 51.74,
+      "en": "\"Now the old king is dead, long live the king\"",
+      "zh": "「現在老國王駕崩了，國王萬歲。」",
+      "section": ""
+    },
+    {
+      "start": 54.84,
+      "en": "One minute I held the key",
+      "zh": "前一刻我還握著鑰匙",
+      "section": ""
+    },
+    {
+      "start": 58.61,
+      "en": "Next, the walls were closed on me",
+      "zh": "接著，牆壁在我面前關上。",
+      "section": ""
+    },
+    {
+      "start": 61.46,
+      "en": "And I discovered that my castles stand",
+      "zh": "我發現我的城堡屹立不搖",
+      "section": ""
+    },
+    {
+      "start": 65.58,
+      "en": "Upon pillars of salt and pillars of sand",
+      "zh": "在鹽柱和沙柱上",
+      "section": ""
+    },
+    {
+      "start": 69.46,
+      "en": "I hear Jerusalem bells a-ringing",
+      "zh": "我聽見耶路撒冷的鐘聲響起",
+      "section": ""
+    },
+    {
+      "start": 73.29,
+      "en": "Roman cavalry choirs are singing",
+      "zh": "羅馬騎兵隊正在高唱軍歌",
+      "section": ""
+    },
+    {
+      "start": 76.67,
+      "en": "Be my mirror, my sword and shield",
+      "zh": "成為我的鏡子、我的劍和盾牌",
+      "section": ""
+    },
+    {
+      "start": 80.15,
+      "en": "My missionaries in a foreign field",
+      "zh": "我在國外宣道區的傳教士",
+      "section": ""
+    },
+    {
+      "start": 83.58,
+      "en": "For some reason, I can't explain",
+      "zh": "出於某種原因，我無法解釋",
+      "section": ""
+    },
+    {
+      "start": 87.14,
+      "en": "Once you'd gone, there was never",
+      "zh": "你離開後，就再也沒有",
+      "section": ""
+    },
+    {
+      "start": 89.82,
+      "en": "Never an honest word",
+      "zh": "從不說一句真心話",
+      "section": ""
+    },
+    {
+      "start": 93.62,
+      "en": "And that was when I ruled the world",
+      "zh": "那時我統治著世界",
+      "section": ""
+    },
+    {
+      "start": 109.98,
+      "en": "It was a wicked and wild wind",
+      "zh": "那是一陣邪惡而狂野的風",
+      "section": ""
+    },
+    {
+      "start": 114.27,
+      "en": "Blew down the doors to let me in",
+      "zh": "把門吹開，讓我進去",
+      "section": ""
+    },
+    {
+      "start": 117.24,
+      "en": "Shattered windows and the sound of drums",
+      "zh": "破碎的窗戶和鼓聲",
+      "section": ""
+    },
+    {
+      "start": 121.46,
+      "en": "People couldn't believe what I'd become",
+      "zh": "人們不敢相信我變成什麼樣子",
+      "section": ""
+    },
+    {
+      "start": 124.75,
+      "en": "Revolutionaries wait",
+      "zh": "革命者在等待",
+      "section": ""
+    },
+    {
+      "start": 128.45,
+      "en": "For my head on a silver plate",
+      "zh": "為了我的人頭被放在銀盤上",
+      "section": ""
+    },
+    {
+      "start": 131.2,
+      "en": "Just a puppet on a lonely string",
+      "zh": "只是被孤獨的線牽著的木偶",
+      "section": ""
+    },
+    {
+      "start": 135.46,
+      "en": "Oh, who would ever want to be king?",
+      "zh": "哎呀，誰會想當國王呢？",
+      "section": ""
+    },
+    {
+      "start": 139.11,
+      "en": "I hear Jerusalem bells a-ringing",
+      "zh": "我聽見耶路撒冷的鐘聲響起",
+      "section": ""
+    },
+    {
+      "start": 142.98,
+      "en": "Roman cavalry choirs are singing",
+      "zh": "羅馬騎兵隊正在高唱軍歌",
+      "section": ""
+    },
+    {
+      "start": 146.24,
+      "en": "Be my mirror, my sword and shield",
+      "zh": "成為我的鏡子、我的劍和盾牌",
+      "section": ""
+    },
+    {
+      "start": 149.68,
+      "en": "My missionaries in a foreign field",
+      "zh": "我在國外傳道區的傳教士",
+      "section": ""
+    },
+    {
+      "start": 153.21,
+      "en": "For some reason, I can't explain",
+      "zh": "我說不上來為什麼",
+      "section": ""
+    },
+    {
+      "start": 156.54,
+      "en": "I know Saint Peter won't call my name",
+      "zh": "我知道聖彼得不會叫我的名字",
+      "section": ""
+    },
+    {
+      "start": 159.82,
+      "en": "Never an honest word",
+      "zh": "從不說一句真心話",
+      "section": ""
+    },
+    {
+      "start": 162.91,
+      "en": "But that was when I ruled the world",
+      "zh": "但那是我統治世界的時候",
+      "section": ""
+    },
+    {
+      "start": 195.16,
+      "en": "Hear Jerusalem bells a-ringing",
+      "zh": "聽耶路撒冷的鐘聲響起",
+      "section": ""
+    },
+    {
+      "start": 198.46,
+      "en": "Roman cavalry choirs are singing",
+      "zh": "羅馬騎兵隊正在高唱",
+      "section": ""
+    },
+    {
+      "start": 202.05,
+      "en": "Be my mirror, my sword and shield",
+      "zh": "成為我的鏡子、我的劍和盾牌",
+      "section": ""
+    },
+    {
+      "start": 205.31,
+      "en": "My missionaries in a foreign field",
+      "zh": "我在國外傳道區的傳教士",
+      "section": ""
+    },
+    {
+      "start": 208.97,
+      "en": "For some reason, I can't explain",
+      "zh": "我不知道為什麼，也說不上來。",
+      "section": ""
+    },
+    {
+      "start": 212.42,
+      "en": "I know Saint Peter won't call my name",
+      "zh": "我知道聖彼得不會叫我的名字",
+      "section": ""
+    },
+    {
+      "start": 215.59,
+      "en": "Never an honest word",
+      "zh": "從不說一句真心話",
+      "section": ""
+    },
+    {
+      "start": 218.73,
+      "en": "But that was when I ruled the world",
+      "zh": "但那是我統治世界的時候",
+      "section": ""
+    }
+  ]
+}

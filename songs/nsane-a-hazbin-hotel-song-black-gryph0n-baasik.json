@@ -1,0 +1,434 @@
+{
+  "id": "nsane-a-hazbin-hotel-song-black-gryph0n-baasik",
+  "title": "INSANE (A Hazbin Hotel Song)",
+  "artist": "Black Gryph0n & Baasik",
+  "youtubeId": "juJkNKodgdE",
+  "category": "exam",
+  "categories": [
+    "exam",
+    "other"
+  ],
+  "offset": 0,
+  "vocab": {
+    "dearly": {
+      "pos": "adverb",
+      "zh": "亲密关系",
+      "phonetic": "/ˈdɪəli/"
+    },
+    "pleasure": {
+      "pos": "noun",
+      "zh": "樂趣",
+      "phonetic": "/ˈplɛʒə/"
+    },
+    "killer": {
+      "pos": "noun",
+      "zh": "殺手",
+      "phonetic": "/ˈkɪlə(ɹ)/"
+    },
+    "nice": {
+      "pos": "noun",
+      "zh": "美麗",
+      "phonetic": "/naɪs/"
+    },
+    "tell": {
+      "pos": "noun",
+      "zh": "電話",
+      "phonetic": "/tɛl/"
+    },
+    "belong": {
+      "pos": "verb",
+      "zh": "屬於",
+      "phonetic": "/bɪˈlɒŋ/"
+    },
+    "understand": {
+      "pos": "verb",
+      "zh": "理解",
+      "phonetic": "/ˌɞndəɹˈstand/"
+    },
+    "here": {
+      "pos": "noun",
+      "zh": "這裡",
+      "phonetic": "/hiːɹ/"
+    },
+    "fine": {
+      "pos": "noun",
+      "zh": "精細",
+      "phonetic": "/fæːn/"
+    },
+    "school": {
+      "pos": "noun",
+      "zh": "學校",
+      "phonetic": "/skuːl/"
+    },
+    "sorry": {
+      "pos": "noun",
+      "zh": "抱歉",
+      "phonetic": "/ˈsɔɹi/"
+    },
+    "honey": {
+      "pos": "noun",
+      "zh": "蜂蜜",
+      "phonetic": "/ˈhʌni/"
+    },
+    "feel": {
+      "pos": "noun",
+      "zh": "Feel",
+      "phonetic": "/fiːl/"
+    },
+    "enjoy": {
+      "pos": "verb",
+      "zh": "坐擁(海景)",
+      "phonetic": "/ənˈd͡ʒɔɪ/"
+    },
+    "same": {
+      "pos": "adjective",
+      "zh": "呃，我能理解他的想法",
+      "phonetic": "/seɪm/"
+    },
+    "insane": {
+      "pos": "adjective",
+      "zh": "瘋狂",
+      "phonetic": "/ɪnˈseɪn/"
+    },
+    "mean": {
+      "pos": "verb",
+      "zh": "平均",
+      "phonetic": "/miːn/"
+    },
+    "plan": {
+      "pos": "noun",
+      "zh": "方案",
+      "phonetic": "/plæn/"
+    },
+    "power": {
+      "pos": "noun",
+      "zh": "功率",
+      "phonetic": "/ˈpaʊ.ə(ɹ)/"
+    },
+    "fire": {
+      "pos": "noun",
+      "zh": "火",
+      "phonetic": "/ˈfɑeə(ɹ)/"
+    },
+    "question": {
+      "pos": "noun",
+      "zh": "提問",
+      "phonetic": "/ˈkwɛstjən/"
+    },
+    "need": {
+      "pos": "noun",
+      "zh": "需要",
+      "phonetic": "/niːd/"
+    },
+    "together": {
+      "pos": "adjective",
+      "zh": "都混在一起",
+      "phonetic": "/təˈɡɛð.ə(ɹ)/"
+    },
+    "old": {
+      "pos": "noun",
+      "zh": "前版譯文",
+      "phonetic": "/ˈɒʊld/"
+    },
+    "minute": {
+      "pos": "noun",
+      "zh": "分",
+      "phonetic": "/ˈmɪnɪt/"
+    },
+    "wait": {
+      "pos": "noun",
+      "zh": "等一下",
+      "phonetic": "/weɪt/"
+    }
+  },
+  "lyrics": [
+    {
+      "start": 2.4,
+      "en": "Dearly beloved!",
+      "zh": "親愛的各位！",
+      "section": ""
+    },
+    {
+      "start": 3.73,
+      "en": "For your entertainment",
+      "zh": "供您娛樂",
+      "section": ""
+    },
+    {
+      "start": 4.9,
+      "en": "It's my pleasure to introduce to you hell's latest arrival",
+      "zh": "我很榮幸能向各位介紹地獄的最新成員。",
+      "section": ""
+    },
+    {
+      "start": 8.12,
+      "en": "The equal-opportunity killer, Alastor!",
+      "zh": "不分對象的殺手，阿拉斯托！",
+      "section": ""
+    },
+    {
+      "start": 11.13,
+      "en": "Hello, it's nice to meet you",
+      "zh": "您好，很高興認識您。",
+      "section": ""
+    },
+    {
+      "start": 13.34,
+      "en": "Oh, can you tell me where I am?",
+      "zh": "噢，請問您能告訴我我在哪裡嗎？",
+      "section": ""
+    },
+    {
+      "start": 15.64,
+      "en": "I don't know how I got here",
+      "zh": "我不知道我是怎麼來到這裡的。",
+      "section": ""
+    },
+    {
+      "start": 17.42,
+      "en": "But I, I think I'm starting to understand",
+      "zh": "但我，我想我開始明白了",
+      "section": ""
+    },
+    {
+      "start": 20.07,
+      "en": "I don't belong among the angels",
+      "zh": "我不屬於天使的行列",
+      "section": ""
+    },
+    {
+      "start": 22.48,
+      "en": "And baby, that's just fine with me",
+      "zh": "寶貝，我一點也不介意",
+      "section": ""
+    },
+    {
+      "start": 24.66,
+      "en": "The things I did up there were high school",
+      "zh": "我在那裡做的事情是高中時期的事。",
+      "section": ""
+    },
+    {
+      "start": 27.19,
+      "en": "But now I'm going for my degree",
+      "zh": "但現在我要去拿學位了",
+      "section": ""
+    },
+    {
+      "start": 29.37,
+      "en": "Hey",
+      "zh": "哎",
+      "section": ""
+    },
+    {
+      "start": 30.25,
+      "en": "Sorry, but you just got in my way",
+      "zh": "抱歉，但你擋到我的路了。",
+      "section": ""
+    },
+    {
+      "start": 32.19,
+      "en": "I promise honey, I can feel your pain",
+      "zh": "我保證，親愛的，我能感受到你的痛苦",
+      "section": ""
+    },
+    {
+      "start": 34.44,
+      "en": "And maybe I enjoy it just a little bit",
+      "zh": "也許我有一點點喜歡",
+      "section": ""
+    },
+    {
+      "start": 37.12,
+      "en": "Does that make me insane?",
+      "zh": "這會讓我瘋掉嗎？",
+      "section": ""
+    },
+    {
+      "start": 39.12,
+      "en": "Haven't been the same since I expired",
+      "zh": "自從我過世後，一切都不一樣了",
+      "section": ""
+    },
+    {
+      "start": 41.28,
+      "en": "Doesn't mean that I plan to retire",
+      "zh": "這並不代表我打算退休。",
+      "section": ""
+    },
+    {
+      "start": 43.57,
+      "en": "And now I have the power to bathe all of you in entertaining fire",
+      "zh": "現在我有能力讓你們所有人都沉浸在歡樂的火焰中",
+      "section": ""
+    },
+    {
+      "start": 66.05,
+      "en": "Wait a minute, do I know you?",
+      "zh": "等一下，我認識你嗎？",
+      "section": ""
+    },
+    {
+      "start": 68.36,
+      "en": "Weren't you an old pal of mine?",
+      "zh": "你不是我的老朋友嗎？",
+      "section": ""
+    },
+    {
+      "start": 70.76,
+      "en": "Departed from us far to early",
+      "zh": "太早離開我們了",
+      "section": ""
+    },
+    {
+      "start": 72.64,
+      "en": "But now we're meeting a second time",
+      "zh": "但現在我們是第二次見面了",
+      "section": ""
+    },
+    {
+      "start": 75.1,
+      "en": "We used to have such fun together",
+      "zh": "我們以前一起玩得很開心。",
+      "section": ""
+    },
+    {
+      "start": 77.56,
+      "en": "And maybe you have what I need",
+      "zh": "也許你有我需要的東西",
+      "section": ""
+    },
+    {
+      "start": 79.61,
+      "en": "But first I have one tiny question",
+      "zh": "不過，我先有個小問題。",
+      "section": ""
+    },
+    {
+      "start": 81.87,
+      "en": "Tell me, do you demons bleed?",
+      "zh": "告訴我，你們這些惡魔會流血嗎？",
+      "section": ""
+    },
+    {
+      "start": 86.43,
+      "en": "Hey",
+      "zh": "哎",
+      "section": ""
+    },
+    {
+      "start": 87.48,
+      "en": "Sorry, but you just got in my way",
+      "zh": "抱歉，但你擋到我的路了。",
+      "section": ""
+    },
+    {
+      "start": 89.31,
+      "en": "I promise honey, I can feel your pain",
+      "zh": "我保證，親愛的，我能感受到你的痛苦",
+      "section": ""
+    },
+    {
+      "start": 91.54,
+      "en": "And maybe I enjoy it just a little bit",
+      "zh": "也許我有一點點喜歡",
+      "section": ""
+    },
+    {
+      "start": 94.12,
+      "en": "Does that make me insane?",
+      "zh": "這會讓我瘋掉嗎？",
+      "section": ""
+    },
+    {
+      "start": 96.01,
+      "en": "Haven't been the same since I expired",
+      "zh": "自從我過世後，一切都不一樣了",
+      "section": ""
+    },
+    {
+      "start": 98.36,
+      "en": "Doesn't mean that I plan to retire",
+      "zh": "這並不代表我打算退休。",
+      "section": ""
+    },
+    {
+      "start": 100.66,
+      "en": "And now I have the power to bathe all of you in entertaining fire",
+      "zh": "現在我有能力讓你們所有人都沉浸在娛樂的火焰中",
+      "section": ""
+    },
+    {
+      "start": 123.25,
+      "en": "Hey",
+      "zh": "哎",
+      "section": ""
+    },
+    {
+      "start": 124.11,
+      "en": "Sorry, but you just got in my way",
+      "zh": "抱歉，但你擋到我的路了。",
+      "section": ""
+    },
+    {
+      "start": 125.87,
+      "en": "I promise honey, I can feel your pain",
+      "zh": "我保證，親愛的，我能感受到你的痛苦",
+      "section": ""
+    },
+    {
+      "start": 128.12,
+      "en": "And maybe I enjoy it just a little bit",
+      "zh": "也許我只是稍微喜歡一點",
+      "section": ""
+    },
+    {
+      "start": 130.69,
+      "en": "Does that make me insane?",
+      "zh": "這會讓我瘋掉嗎？",
+      "section": ""
+    },
+    {
+      "start": 132.63,
+      "en": "Haven't been the same since I expired",
+      "zh": "自從我過世後，一切都不一樣了",
+      "section": ""
+    },
+    {
+      "start": 134.92,
+      "en": "Doesn't mean that I plan to retire",
+      "zh": "這並不代表我打算退休。",
+      "section": ""
+    },
+    {
+      "start": 137.37,
+      "en": "And now I have the power to bathe all of you in entertaining fire",
+      "zh": "現在我有能力讓你們所有人都沉浸在娛樂的火焰中",
+      "section": ""
+    },
+    {
+      "start": 141.99,
+      "en": "Sorry, but you just got in my way",
+      "zh": "抱歉，但你擋到我的路了。",
+      "section": ""
+    },
+    {
+      "start": 144.2,
+      "en": "I promise honey, I can feel your pain",
+      "zh": "我保證，親愛的，我能感受到你的痛苦",
+      "section": ""
+    },
+    {
+      "start": 146.82,
+      "en": "And maybe I enjoy it just a little bit",
+      "zh": "也許我有一點點喜歡",
+      "section": ""
+    },
+    {
+      "start": 149.92,
+      "en": "Does that make me insane?",
+      "zh": "這會讓我瘋掉嗎？",
+      "section": ""
+    }
+  ]
+}

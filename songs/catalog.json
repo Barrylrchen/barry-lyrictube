@@ -49,6 +49,24 @@
       ],
       "vocabCount": 29,
       "lineCount": 49
+    },
+    {
+      "id": "viva-la-vida",
+      "title": "Viva La Vida",
+      "artist": "Coldplay",
+      "youtubeId": "dvgZkm1xWPE",
+      "category": "exam",
+      "categories": [
+        "exam",
+        "pop"
+      ],
+      "categoryLabel": "期末英聽必考",
+      "categoryLabels": [
+        "期末英聽必考",
+        "流行"
+      ],
+      "vocabCount": 44,
+      "lineCount": 44
     }
   ],
   "categories": [
@@ -62,7 +80,7 @@
     },
     {
       "id": "pop",
-      "label": "流行抒情"
+      "label": "流行"
     },
     {
       "id": "other",
