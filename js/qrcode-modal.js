@@ -76,6 +76,90 @@ function ensureQrModal() {
   });
 }
 
+const QR_CDN_FALLBACKS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',
+  'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'
+];
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error(`Failed to load ${src}`));
+    document.head.appendChild(s);
+  });
+}
+
+async function ensureQrLibrary() {
+  if (typeof window.qrcode === 'function' || (window.QRCode && window.QRCode.toCanvas)) {
+    return true;
+  }
+  for (const src of QR_CDN_FALLBACKS) {
+    try {
+      await loadScript(src);
+      if (typeof window.qrcode === 'function') return true;
+    } catch {
+      // 嘗試下一個備援 CDN
+    }
+  }
+  return false;
+}
+
+async function renderQrMatrixCanvas(url, size = 260) {
+  const qrTemp = document.createElement('canvas');
+  qrTemp.width = size;
+  qrTemp.height = size;
+
+  if (typeof window.qrcode === 'function') {
+    const qr = window.qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    const count = qr.getModuleCount();
+    const quiet = 2;
+    const cell = Math.max(2, Math.floor(size / (count + quiet * 2)));
+    const gridPx = count * cell;
+    const offset = Math.floor((size - gridPx) / 2);
+
+    const qctx = qrTemp.getContext('2d');
+    qctx.fillStyle = '#ffffff';
+    qctx.fillRect(0, 0, size, size);
+    qctx.fillStyle = '#0f172a';
+    for (let r = 0; r < count; r++) {
+      for (let c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) {
+          qctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+        }
+      }
+    }
+    return qrTemp;
+  }
+
+  if (window.QRCode && window.QRCode.toCanvas) {
+    await window.QRCode.toCanvas(qrTemp, url, {
+      width: size,
+      margin: 2,
+      color: { dark: '#0f172a', light: '#ffffff' }
+    });
+    return qrTemp;
+  }
+
+  // 最終備援：使用公開 QR Code 圖片 API
+  const img = await new Promise((resolve, reject) => {
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error('QR image fallback failed'));
+    image.src = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=8&data=${encodeURIComponent(url)}`;
+  });
+  const qctx = qrTemp.getContext('2d');
+  qctx.fillStyle = '#ffffff';
+  qctx.fillRect(0, 0, size, size);
+  qctx.drawImage(img, 0, 0, size, size);
+  return qrTemp;
+}
+
 export async function openQrModal({ title, artist, url, slug }) {
   ensureQrModal();
   const backdrop = document.getElementById('qr-modal-backdrop');
@@ -92,13 +176,9 @@ export async function openQrModal({ title, artist, url, slug }) {
   backdrop.classList.add('open');
 
   // 繪製含文字標題的印刷用高清 QR Code Canvas
-  if (typeof window.QRCode !== 'undefined' && window.QRCode.toCanvas) {
-    const qrTemp = document.createElement('canvas');
-    await window.QRCode.toCanvas(qrTemp, url, {
-      width: 260,
-      margin: 2,
-      color: { dark: '#0f172a', light: '#ffffff' }
-    });
+  try {
+    await ensureQrLibrary();
+    const qrTemp = await renderQrMatrixCanvas(url, 260);
 
     const width = 300;
     const height = 356;
@@ -124,8 +204,8 @@ export async function openQrModal({ title, artist, url, slug }) {
     ctx.fillText('掃碼聽歌練英聽・點擊單字即時查字典', width / 2, 345);
 
     currentDownloadCanvas = canvas;
-  } else {
-    // 備援：若離線未載入 QRCode library，顯示提示
+  } catch {
+    // 備援：若完全離線且無法載入任何 QR 來源，顯示提示
     const ctx = canvas.getContext('2d');
     canvas.width = 260;
     canvas.height = 120;
@@ -133,7 +213,7 @@ export async function openQrModal({ title, artist, url, slug }) {
     ctx.fillRect(0, 0, 260, 120);
     ctx.fillStyle = '#334155';
     ctx.font = '13px sans-serif';
-    ctx.fillText('QR 函式庫載入中，請確認網路連線', 20, 64);
+    ctx.fillText('QR 函式庫載入失敗，請確認網路連線', 20, 64);
     currentDownloadCanvas = canvas;
   }
 }
